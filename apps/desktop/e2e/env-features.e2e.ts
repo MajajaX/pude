@@ -128,3 +128,25 @@ test("values are masked until shown, and a focused value shows for editing", asy
   await expect(page.getByRole("button", { name: "Hide values" })).toHaveAttribute("aria-pressed", "true");
   await expect.poll(masking).toBe("none");
 });
+
+test("saving from a table cell keeps the text being typed", async ({ page }) => {
+  await page.goto("/");
+  await openDemoProject(page);
+  await page
+    .getByRole("treeitem", { name: ".env", exact: true })
+    .getByRole("button", { name: ".env", exact: true })
+    .click();
+  const table = page.locator(".env-table");
+  const value = table.getByRole("textbox", { name: "Value of APP_NAME" });
+  await value.fill("saved-from-table");
+  await page.keyboard.press("ControlOrMeta+s");
+  await expect(page.locator(".status-unsaved")).toHaveCount(0);
+  await expect(value).toBeFocused();
+  await table.getByRole("button", { name: "Add variable" }).first().click();
+  await page.keyboard.type("DRAFT_KEY");
+  await page.keyboard.press("ControlOrMeta+s");
+  await expect(page.locator(".status-unsaved")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show .env source" }).click();
+  await expect(page.locator(".cm-content")).toContainText("APP_NAME=saved-from-table");
+  await expect(page.locator(".cm-content")).toContainText("DRAFT_KEY=");
+});

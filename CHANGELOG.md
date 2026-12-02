@@ -23,6 +23,11 @@ All notable changes to `pude` are recorded here. The format follows
   Cloudflare for every release. After a release is published, the release workflow
   starts a Cloudflare build through a deploy hook so pude.dev turns on its downloads.
 
+### Fixed
+
+- `.env` table: Cmd/Ctrl+S, Save As and Save All work while a name or value field has
+  focus, and save the text being typed, including a new variable's row.
+
 ## [0.1.10] - 2026-11-20
 
 ### Added
