@@ -35,7 +35,7 @@ The versions and license identifiers below come from the matching `packages["nod
 | Package | Locked version | License identifier | Upstream source | Used by |
 | --- | ---: | --- | --- | --- |
 | `@codemirror/autocomplete` | 6.20.4 | MIT | [repository](https://code.haverbeke.berlin/codemirror/autocomplete) | desktop runtime |
-| `@codemirror/commands` | 6.11.1 | MIT | [repository](https://code.haverbeke.berlin/codemirror/commands) | desktop runtime |
+| `@codemirror/commands` | 6.11.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/commands) | desktop runtime |
 | `@codemirror/lang-cpp` | 6.0.3 | MIT | [repository](https://github.com/codemirror/lang-cpp) | desktop runtime |
 | `@codemirror/lang-css` | 6.3.1 | MIT | [repository](https://github.com/codemirror/lang-css) | desktop runtime |
 | `@codemirror/lang-go` | 6.0.1 | MIT | [repository](https://github.com/codemirror/lang-go) | desktop runtime |
@@ -44,24 +44,24 @@ The versions and license identifiers below come from the matching `packages["nod
 | `@codemirror/lang-javascript` | 6.2.5 | MIT | [repository](https://github.com/codemirror/lang-javascript) | desktop runtime |
 | `@codemirror/lang-json` | 6.0.2 | MIT | [repository](https://github.com/codemirror/lang-json) | desktop runtime |
 | `@codemirror/legacy-modes` | 6.5.5 | MIT | [repository](https://code.haverbeke.berlin/codemirror/legacy-modes) | desktop runtime |
-| `@codemirror/lang-markdown` | 6.5.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/lang-markdown) | desktop runtime |
+| `@codemirror/lang-markdown` | 6.5.3 | MIT | [repository](https://code.haverbeke.berlin/codemirror/lang-markdown) | desktop runtime |
 | `@codemirror/lang-python` | 6.2.1 | MIT | [repository](https://github.com/codemirror/lang-python) | desktop runtime |
 | `@codemirror/lang-rust` | 6.0.2 | MIT | [repository](https://github.com/codemirror/lang-rust) | desktop runtime |
 | `@codemirror/lang-sql` | 6.10.0 | MIT | [repository](https://github.com/codemirror/lang-sql) | desktop runtime |
 | `@codemirror/lang-yaml` | 6.1.3 | MIT | [repository](https://github.com/codemirror/lang-yaml) | desktop runtime |
 | `@codemirror/language` | 6.13.1 | MIT | [repository](https://code.haverbeke.berlin/codemirror/language) | desktop runtime |
-| `@codemirror/search` | 6.7.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/search) | desktop runtime |
+| `@codemirror/search` | 6.7.3 | MIT | [repository](https://code.haverbeke.berlin/codemirror/search) | desktop runtime |
 | `@codemirror/state` | 6.7.6 | MIT | [repository](https://code.haverbeke.berlin/codemirror/state) | desktop runtime |
 | `@codemirror/theme-one-dark` | 6.1.3 | MIT | [repository](https://github.com/codemirror/theme-one-dark) | desktop runtime |
-| `@codemirror/view` | 6.43.15 | MIT | [repository](https://code.haverbeke.berlin/codemirror/view) | desktop runtime |
+| `@codemirror/view` | 6.44.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/view) | desktop runtime |
 | `@fontsource-variable/inter` | 5.3.0 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled UI font) |
 | `@fontsource-variable/jetbrains-mono` | 5.3.0 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled code font) |
-| `@tauri-apps/api` | 2.12.4 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop runtime |
+| `@tauri-apps/api` | 2.13.0 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop runtime |
 | `@xterm/addon-fit` | 0.11.0 | MIT | [repository](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit) | desktop runtime |
 | `@xterm/addon-search` | 0.16.0 | MIT | [repository](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-search) | desktop runtime |
 | `@xterm/xterm` | 6.0.0 | MIT | [repository](https://github.com/xtermjs/xterm.js) | desktop runtime |
 | `codemirror` | 6.0.2 | MIT | [repository](https://github.com/codemirror/basic-setup) | desktop runtime |
-| `solid-js` | 1.9.19 | MIT | [repository](https://github.com/solidjs/solid) | desktop and web runtime |
+| `solid-js` | 1.9.20 | MIT | [repository](https://github.com/solidjs/solid) | desktop and web runtime |
 
 ### Build, type and test tools
 
@@ -69,17 +69,17 @@ Not all of these packages reach the runtime bundle, but they take part in buildi
 
 | Package | Locked version | License identifier | Upstream source | Used by |
 | --- | ---: | --- | --- | --- |
-| `@tauri-apps/cli` | 2.12.4 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop build |
+| `@tauri-apps/cli` | 2.13.0 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop build |
 | `@xterm/headless` | 6.0.0 | MIT | [repository](https://github.com/xtermjs/xterm.js) | desktop test |
 | `fake-indexeddb` | 6.2.8 | Apache-2.0 | [repository](https://github.com/dumbmatter/fakeIndexedDB) | desktop test |
-| `@types/node` | 26.6.6 | MIT | [repository](https://github.com/DefinitelyTyped/DefinitelyTyped) | desktop and web typecheck |
+| `@types/node` | 26.6.11 | MIT | [repository](https://github.com/DefinitelyTyped/DefinitelyTyped) | desktop and web typecheck |
 | `typescript` | 7.0.2 | Apache-2.0 | [repository](https://github.com/microsoft/TypeScript) | desktop and web build |
-| `vite` | 8.3.8 | MIT | [repository](https://github.com/vitejs/vite) | desktop and web build |
-| `vite-plugin-solid` | 2.11.16 | MIT | [repository](https://github.com/solidjs/vite-plugin-solid) | desktop and web build |
-| `vitest` | 5.1.0 | MIT | [repository](https://github.com/vitest-dev/vitest) | desktop test |
-| `@playwright/test` | 1.65.0 | Apache-2.0 | [repository](https://github.com/microsoft/playwright) | desktop end-to-end test |
-| `@biomejs/biome` | 2.6.6 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
-| `wrangler` | 4.160.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
+| `vite` | 8.4.0 | MIT | [repository](https://github.com/vitejs/vite) | desktop and web build |
+| `vite-plugin-solid` | 2.11.17 | MIT | [repository](https://github.com/solidjs/vite-plugin-solid) | desktop and web build |
+| `vitest` | 5.1.2 | MIT | [repository](https://github.com/vitest-dev/vitest) | desktop test |
+| `@playwright/test` | 1.65.2 | Apache-2.0 | [repository](https://github.com/microsoft/playwright) | desktop end-to-end test |
+| `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
+| `wrangler` | 4.170.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
 
 ### npm review limits
 
