@@ -30,7 +30,7 @@ tauri-plugin-updater = { version = "=2.14.1", default-features = false, features
 cap-std = "=4.0.3"
 libc = "=0.2.191"
 memchr = "=2.8.3"
-notify = "=8.2.2"
+notify = "=9.0.0"
 portable-pty = "=0.9.0"
 rfd = "=0.18.0"
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-no-provider"] }
