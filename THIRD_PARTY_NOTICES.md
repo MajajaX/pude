@@ -103,8 +103,8 @@ The license identifiers below come from the published `Cargo.toml` metadata of t
 | `reqwest` | 0.13.5 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/reqwest/0.13.5) · [repository](https://github.com/seanmonstar/reqwest) | runtime |
 | `rfd` | 0.18.0 | MIT | [crates.io](https://crates.io/crates/rfd/0.18.0) · [repository](https://github.com/PolyMeilex/rfd) | runtime |
 | `rustls` | 0.23.46 | Apache-2.0 OR ISC OR MIT | [crates.io](https://crates.io/crates/rustls/0.23.46) · [repository](https://github.com/rustls/rustls) | runtime |
-| `serde` | 1.0.229 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde/1.0.229) · [repository](https://github.com/serde-rs/serde) | runtime |
-| `serde_json` | 1.0.154 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde_json/1.0.154) · [repository](https://github.com/serde-rs/json) | runtime |
+| `serde` | 1.0.230 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde/1.0.230) · [repository](https://github.com/serde-rs/serde) | runtime |
+| `serde_json` | 1.0.157 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde_json/1.0.157) · [repository](https://github.com/serde-rs/json) | runtime |
 | `tokio` | 1.54.1 | MIT | [crates.io](https://crates.io/crates/tokio/1.54.1) · [repository](https://github.com/tokio-rs/tokio) | runtime |
 | `uuid` | 1.29.3 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/uuid/1.29.3) · [repository](https://github.com/uuid-rs/uuid) | runtime |
 | `windows` | 0.62.2 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/windows/0.62.2) · [repository](https://github.com/microsoft/windows-rs) | Windows runtime (taskbar Jump List) |
