@@ -227,6 +227,12 @@ anything other than the release or "not found" (a rate limit, for example), the 
 fails and the site stays as it was; run the build again. It sends `GH_TOKEN` or
 `GITHUB_TOKEN` when one is set.
 
+A green release run can still leave downloads disabled if the deploy hook is
+missing. Check the `rebuild-website` log for a warning. After publication, retry
+the production build of `main` in Cloudflare Workers Builds or let the next
+website change on `main` trigger it. Verify that both language versions link
+to the published tag and installers. A new release tag is unnecessary.
+
 ### Cloudflare builds (current setup)
 
 The `pude-web` Worker is connected to this repository (Cloudflare dashboard → the
