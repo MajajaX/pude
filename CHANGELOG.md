@@ -25,6 +25,8 @@ All notable changes to `pude` are recorded here. The format follows
 
 ### Fixed
 
+- Project and file tabs now scroll horizontally with the mouse wheel and reveal
+  the selected tab and its close button when the row overflows.
 - `.env` table: Cmd/Ctrl+S, Save As and Save All work while a name or value field has
   focus, and save the text being typed, including a new variable's row.
 

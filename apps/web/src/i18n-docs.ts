@@ -185,6 +185,7 @@ const en: DocsDict = {
             t: "list",
             items: [
               "Each project tab keeps its own files, unsaved edits, undo history, search, Git view and terminals while it is in the background. Right-click blank space and choose `Refresh` to update listings, open files and Git without interrupting those projects or terminals. Drag project tabs to reorder them; they reopen in that order.",
+              "When tabs extend past the edge, use the mouse wheel over the project or file tab bar to scroll sideways. Selecting a tab brings its close button into view too.",
               "`+` in the header adds an empty project tab. `File › New window` opens a separate window with its own projects.",
               "On Windows, right-click a folder and choose `Open with pude`.",
               "Right-click pude in the macOS Dock, or on the Windows taskbar or Start, for `New Window` and your recent folders and workspaces. A recent item opens as a new project tab in the pude window you used last, or switches to the tab that already shows it; only with no window open does it open a new one.",
@@ -660,6 +661,7 @@ const zhHant: DocsDict = {
             t: "list",
             items: [
               "每個專案分頁在背景時都保留自己的檔案、未儲存的修改、復原紀錄、搜尋、Git 檢視與終端機。在空白處按右鍵選擇 `重新整理`，可更新目錄清單、已開啟的檔案與 Git，且不會中斷專案或終端機。專案分頁可以拖曳排序，下次會依相同順序開啟。",
+              "分頁太多時，把游標移到專案或檔案分頁列上，滾動滑鼠滾輪即可左右捲動。切換分頁時，分頁和關閉按鈕會一起捲入畫面。",
               "標題列的 `+` 會新增空白專案分頁；`File › New window` 會開啟另一個擁有自己專案的視窗。",
               "在 Windows 上，可以對資料夾按右鍵選擇 `Open with pude`。",
               "在 macOS 的 Dock，或 Windows 的工作列與開始功能表對 pude 按右鍵，可選 `New Window` 以及最近的資料夾和工作區。選擇最近項目會在你最後使用的 pude 視窗開成新的專案分頁，若已經開著則切換到該分頁；只有沒有任何視窗時才會開新視窗。",
