@@ -2037,15 +2037,21 @@ mod terminal_unix_process_tree_tests {
     }
 
     fn wait_for_child_pid(pid_path: &Path) -> i32 {
-        let pid_started = Instant::now();
-        while !pid_path.exists() && pid_started.elapsed() < Duration::from_secs(2) {
+        let deadline = Instant::now() + Duration::from_secs(2);
+        loop {
+            // The shell creates the file before writing the PID and newline.
+            match fs::read_to_string(pid_path) {
+                Ok(line) if line.ends_with('\n') => {
+                    return line.trim().parse().expect("child PID should be numeric");
+                }
+                Err(error) if error.kind() != std::io::ErrorKind::NotFound => {
+                    panic!("cannot read child PID: {error}");
+                }
+                _ => {}
+            }
+            assert!(Instant::now() < deadline, "timed out waiting for child PID");
             thread::sleep(Duration::from_millis(10));
         }
-        fs::read_to_string(pid_path)
-            .expect("shell child PID file")
-            .trim()
-            .parse()
-            .expect("child PID should be numeric")
     }
 
     fn process_is_alive(pid: i32) -> std::io::Result<bool> {
