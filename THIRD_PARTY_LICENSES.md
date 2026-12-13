@@ -459,6 +459,29 @@ This file contains the license and notice texts for the locked desktop app runti
 | macOS arm64, Windows x64 | **tauri-plugin-updater@2.14.1** | app runtime | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-plugin-updater/tauri-plugin-updater-2.14.1.crate); Cargo.lock SHA-256 d957abbcb3f9f6c76d22a3a0f012f30880640d0bccb5634d2b12a9937e4c872b | LICENSE.spdx → text [eb8a6c84630461b352badcab1dbe5d0168c56d377358b2b8c86b51003272d5ef](#eb8a6c84630461b352badcab1dbe5d0168c56d377358b2b8c86b51003272d5ef); SHA-256 eb8a6c84630461b352badcab1dbe5d0168c56d377358b2b8c86b51003272d5ef<br>LICENSE_APACHE-2.0 → text [0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9](#0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9); SHA-256 0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9<br>LICENSE_MIT → text [89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607](#89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607); SHA-256 89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607 |
 | macOS arm64, Windows x64 | **tauri-runtime@2.12.2** | app runtime | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-runtime/tauri-runtime-2.12.2.crate); Cargo.lock SHA-256 7c55766d99cea69055904d1735b93c2049302b2e09effd462120deb5581d78e9 | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
 | macOS arm64, Windows x64 | **tauri-runtime-wry@2.12.2** | app runtime | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-runtime-wry/tauri-runtime-wry-2.12.2.crate); Cargo.lock SHA-256 8d61892587aea2a85245bcaec98c6fe46268874c0a0deae5535fb71ca7b93eae | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **block-buffer@0.12.2** | build | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/block-buffer/block-buffer-0.12.2.crate); Cargo.lock SHA-256 b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7 | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01](#98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01); SHA-256 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01 |
+| macOS arm64, Windows x64 | **const-oid@0.10.3** | build | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/const-oid/const-oid-0.10.3.crate); Cargo.lock SHA-256 be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa](#73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa); SHA-256 73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa |
+| macOS arm64, Windows x64 | **cpufeatures@0.3.1** | build | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/cpufeatures/cpufeatures-0.3.1.crate); Cargo.lock SHA-256 5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566 | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa](#73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa); SHA-256 73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa |
+| macOS arm64, Windows x64 | **crypto-common@0.2.2** | build | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/crypto-common/crypto-common-0.2.2.crate); Cargo.lock SHA-256 ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453 | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963](#d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963); SHA-256 d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963 |
+| macOS arm64, Windows x64 | **digest@0.11.3** | build | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/digest/digest-0.11.3.crate); Cargo.lock SHA-256 f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2 | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad](#af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad); SHA-256 af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad |
+| macOS arm64, Windows x64 | **hybrid-array@0.4.15** | build | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/hybrid-array/hybrid-array-0.4.15.crate); Cargo.lock SHA-256 27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17 | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9](#70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9); SHA-256 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9 |
+| macOS arm64, Windows x64 | **notify@9.0.0** | app runtime | CC0-1.0 | [archive](https://static.crates.io/crates/notify/notify-9.0.0.crate); Cargo.lock SHA-256 5482d5bd11b91a337521980e5d52fe115bdccfb4c217099daaf0abd69159dc4e | LICENSE-CC0 → text [e0456cbab4f7b5e7203e678faff37eadbdfef02e822db3b7a52a1dd9d3dc514a](#e0456cbab4f7b5e7203e678faff37eadbdfef02e822db3b7a52a1dd9d3dc514a); SHA-256 e0456cbab4f7b5e7203e678faff37eadbdfef02e822db3b7a52a1dd9d3dc514a |
+| macOS arm64, Windows x64 | **notify-types@2.3.1** | app runtime | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/notify-types/notify-types-2.3.1.crate); Cargo.lock SHA-256 cbd044e85df3d939d8e32a1c35a3b737c7d0a4eeb7acd737bd207644e00f4e5f | LICENSE-APACHE → text [b5b413d7421d728c14f33d78198d6e255a0018beef717d78c4c3f6188be3dfb4](#b5b413d7421d728c14f33d78198d6e255a0018beef717d78c4c3f6188be3dfb4); SHA-256 b5b413d7421d728c14f33d78198d6e255a0018beef717d78c4c3f6188be3dfb4<br>LICENSE-MIT → text [b63e167d61ced1d872a588c5ac764b0dda477d62209dc4f6b6bfea5517d0a24c](#b63e167d61ced1d872a588c5ac764b0dda477d62209dc4f6b6bfea5517d0a24c); SHA-256 b63e167d61ced1d872a588c5ac764b0dda477d62209dc4f6b6bfea5517d0a24c |
+| macOS arm64, Windows x64 | **sha2@0.11.3** | build | MIT OR Apache-2.0 | [archive](https://static.crates.io/crates/sha2/sha2-0.11.3.crate); Cargo.lock SHA-256 820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c | LICENSE-APACHE → text [a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5](#a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5); SHA-256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5<br>LICENSE-MIT → text [831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25](#831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25); SHA-256 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25 |
+| macOS arm64, Windows x64 | **tauri@2.12.6** | app runtime | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri/tauri-2.12.6.crate); Cargo.lock SHA-256 9c2a5cad3827d1fa46c206a6bcaee8ca14203e9b0aaabe447dd4acef33ecd065 | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **tauri-build@2.7.6** | build | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-build/tauri-build-2.7.6.crate); Cargo.lock SHA-256 73d80784e874fa117b9b00a6680cf2f9b8a51bbd14406bea980cf8f328b00646 | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **tauri-codegen@2.7.6** | build | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-codegen/tauri-codegen-2.7.6.crate); Cargo.lock SHA-256 c5dc6caab4da5646f57648f39b794bae118f0dd4a4305eeb8c892966171f4852 | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **tauri-macros@2.7.6** | build | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-macros/tauri-macros-2.7.6.crate); Cargo.lock SHA-256 2831c5da8603a96b1efc0b650c2cb6decc69b6cda257d815fe70c7f5be53818e | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **tauri-runtime@2.12.4** | app runtime | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-runtime/tauri-runtime-2.12.4.crate); Cargo.lock SHA-256 60c2b14bd5265b63993cdc34ad526fb836e0fd0cf64a4634a895db0784844d5e | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **tauri-runtime-wry@2.12.5** | app runtime | Apache-2.0 OR MIT | [archive](https://static.crates.io/crates/tauri-runtime-wry/tauri-runtime-wry-2.12.5.crate); Cargo.lock SHA-256 b8c14a025255cc9816d401635035075b09b6cc9973b7b8fd7b8fcb8753f30f92 | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **xxhash-rust@0.8.21** | app runtime | BSL-1.0 | [archive](https://static.crates.io/crates/xxhash-rust/xxhash-rust-0.8.21.crate); Cargo.lock SHA-256 40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5 | LICENSE → text [c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566](#c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566); SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566 |
+| macOS arm64, Windows x64 | **@codemirror/commands@6.11.2** | app runtime | MIT | [archive](https://registry.npmjs.org/@codemirror/commands/-/commands-6.11.2.tgz); package-lock.json SRI sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg== | LICENSE → text [05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07](#05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07); SHA-256 05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07 |
+| macOS arm64, Windows x64 | **@codemirror/lang-markdown@6.5.3** | app runtime | MIT | [archive](https://registry.npmjs.org/@codemirror/lang-markdown/-/lang-markdown-6.5.3.tgz); package-lock.json SRI sha512-gNfFYi5jS6JkWD5kLW3cXB3g2uMYec9wzjYurMLDHeB0P2Ppc/Qe8UtDv7EBR5BzPQbkaW3/50+7qLtS//1Pqw== | LICENSE → text [05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07](#05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07); SHA-256 05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07 |
+| macOS arm64, Windows x64 | **@codemirror/search@6.7.3** | app runtime | MIT | [archive](https://registry.npmjs.org/@codemirror/search/-/search-6.7.3.tgz); package-lock.json SRI sha512-pD3bONMUhzkg4+cTpk3mkh3UAveJbZ5fhqPlRhYsP7mgBPEGhyy+8aUvy7Nggsc8MlZMkS1SKGzC7iFGh4YkUw== | LICENSE → text [05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07](#05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07); SHA-256 05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07 |
+| macOS arm64, Windows x64 | **@codemirror/view@6.44.2** | app runtime | MIT | [archive](https://registry.npmjs.org/@codemirror/view/-/view-6.44.2.tgz); package-lock.json SRI sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg== | LICENSE → text [05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07](#05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07); SHA-256 05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07 |
+| macOS arm64, Windows x64 | **@tauri-apps/api@2.13.0** | app runtime | Apache-2.0 OR MIT | [archive](https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz); package-lock.json SRI sha512-O0uLpOZcFxbHMtkSv8sE6WNTuoUu4pOHtKQn0R6GPAFNJaOgaFa+LrR3emw1jRWA9ebVC8PZUS3Q2p881yFNrA== | LICENSE-APACHE-2.0 → text [0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594](#0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594); SHA-256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594<br>LICENSE-MIT → text [9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d](#9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d); SHA-256 9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d |
+| macOS arm64, Windows x64 | **seroval@1.6.12** | app runtime | MIT | [archive](https://registry.npmjs.org/seroval/-/seroval-1.6.12.tgz); package-lock.json SRI sha512-CqbIVfk/7GL3ITwZI55lcPbpQbjHZ2DD5cUj4iH7E9YsCfHNJV1mx7yNp86Z84w5IpmkZZS/2s5vPOWmVWSdQg== | LICENSE → text [2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4](#2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4); SHA-256 2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4 |
+| macOS arm64, Windows x64 | **solid-js@1.9.20** | app runtime | MIT | [archive](https://registry.npmjs.org/solid-js/-/solid-js-1.9.20.tgz); package-lock.json SRI sha512-7zEbPxRU5/hHX8O/rYtQ34p/wq44w09gv0u4+myOW5Ode8unKhoG5FbcGlqRXKqqDuDW9yOJ1OXoHgUUl/1f3Q== | LICENSE → text [59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b](#59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b); SHA-256 59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b |
 
 ## Exact source supplements for archive omissions
 
@@ -489,6 +512,206 @@ The listed crates' exact locked .crate archives do not contain a named full-text
 All archive-omitted runtime license terms now have a source-backed full-text block; no unresolved third-party license body remains in this document.
 
 ## Original license and notice text
+
+<a id="98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01"></a>
+### 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01 — source-byte SHA-256 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01
+
+block-buffer@0.12.2 / LICENSE-MIT
+
+```text
+Copyright (c) 2018-2025 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+<a id="d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963"></a>
+### d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963 — source-byte SHA-256 d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963
+
+crypto-common@0.2.2 / LICENSE-MIT
+
+```text
+Copyright (c) 2021-2026 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+<a id="af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad"></a>
+### af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad — source-byte SHA-256 af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad
+
+digest@0.11.3 / LICENSE-MIT
+
+```text
+Copyright (c) 2017-2025 RustCrypto Developers
+Copyright (c) 2017 Artyom Pavlov
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+<a id="70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9"></a>
+### 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9 — source-byte SHA-256 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9
+
+hybrid-array@0.4.15 / LICENSE-MIT
+
+```text
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+<a id="831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25"></a>
+### 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25 — source-byte SHA-256 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25
+
+sha2@0.11.3 / LICENSE-MIT
+
+```text
+Copyright (c) 2016-2026 The RustCrypto Project Developers
+Copyright (c) 2016 Artyom Pavlov
+Copyright (c) 2009-2013 Mozilla Foundation
+Copyright (c) 2006-2009 Graydon Hoare
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+<a id="c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"></a>
+### c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566 — source-byte SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+
+xxhash-rust@0.8.21 / LICENSE
+
+```text
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
 
 Each block below contains complete UTF-8 license/notice wording. Its heading records the SHA-256 of the source bytes and a separate SHA-256 of the exact fenced-body bytes after CRLF-to-LF normalization and any required final LF for Markdown framing. That framing LF is added only when the original source lacks one and is excluded from the source-byte hash. Package inventory rows point to the applicable text block.
 

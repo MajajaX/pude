@@ -6,6 +6,8 @@ All notable changes to `pude` are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-13
+
 ### Security
 
 - Updated `serde_json` to 1.0.157, the `serde` crates to 1.0.230 and
@@ -16,6 +18,8 @@ All notable changes to `pude` are recorded here. The format follows
 
 ### Changed
 
+- Updated Tauri, notify, CodeMirror, SolidJS and build tools. The license inventory
+  includes the Boost Software License for the file watcher's xxhash-rust dependency.
 - CI: Dependabot no longer opens major `solid-js` updates; moving to solid-js 2 needs
   a planned migration because `vite-plugin-solid` does not support it yet.
 - CI selects browser, native, Node compatibility and dependency checks by changed

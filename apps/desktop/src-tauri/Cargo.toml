@@ -1,6 +1,6 @@
 [package]
 name = "pude"
-version = "0.1.10"
+version = "0.1.11"
 description = "pude — pure code editor"
 authors = ["MajajaX"]
 license = "MIT"
