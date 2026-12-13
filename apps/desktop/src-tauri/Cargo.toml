@@ -16,7 +16,7 @@ codegen-units = 1
 strip = "symbols"
 
 [build-dependencies]
-tauri-build = { version = "=2.7.5", features = [] }
+tauri-build = { version = "=2.7.6", features = [] }
 
 [dependencies]
 # Tauri default features are trimmed: no runtime
