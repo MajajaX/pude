@@ -513,8 +513,10 @@ All archive-omitted runtime license terms now have a source-backed full-text blo
 
 ## Original license and notice text
 
+Each block below contains complete UTF-8 license/notice wording. Its heading records the SHA-256 of the source bytes and a separate SHA-256 of the exact fenced-body bytes after CRLF-to-LF normalization and any required final LF for Markdown framing. That framing LF is added only when the original source lacks one and is excluded from the source-byte hash. Package inventory rows point to the applicable text block.
+
 <a id="98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01"></a>
-### 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01 — source-byte SHA-256 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01
+### 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01 — source-byte SHA-256 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01; LF-normalized fenced-body SHA-256 98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01
 
 block-buffer@0.12.2 / LICENSE-MIT
 
@@ -547,7 +549,7 @@ DEALINGS IN THE SOFTWARE.
 ```
 
 <a id="d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963"></a>
-### d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963 — source-byte SHA-256 d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963
+### d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963 — source-byte SHA-256 d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963; LF-normalized fenced-body SHA-256 d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963
 
 crypto-common@0.2.2 / LICENSE-MIT
 
@@ -580,7 +582,7 @@ DEALINGS IN THE SOFTWARE.
 ```
 
 <a id="af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad"></a>
-### af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad — source-byte SHA-256 af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad
+### af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad — source-byte SHA-256 af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad; LF-normalized fenced-body SHA-256 af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad
 
 digest@0.11.3 / LICENSE-MIT
 
@@ -614,7 +616,7 @@ DEALINGS IN THE SOFTWARE.
 ```
 
 <a id="70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9"></a>
-### 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9 — source-byte SHA-256 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9
+### 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9 — source-byte SHA-256 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9; LF-normalized fenced-body SHA-256 70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9
 
 hybrid-array@0.4.15 / LICENSE-MIT
 
@@ -647,7 +649,7 @@ DEALINGS IN THE SOFTWARE.
 ```
 
 <a id="831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25"></a>
-### 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25 — source-byte SHA-256 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25
+### 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25 — source-byte SHA-256 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25; LF-normalized fenced-body SHA-256 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25
 
 sha2@0.11.3 / LICENSE-MIT
 
@@ -683,7 +685,7 @@ DEALINGS IN THE SOFTWARE.
 ```
 
 <a id="c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"></a>
-### c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566 — source-byte SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+### c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566 — source-byte SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566; LF-normalized fenced-body SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
 
 xxhash-rust@0.8.21 / LICENSE
 
@@ -713,7 +715,6 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-Each block below contains complete UTF-8 license/notice wording. Its heading records the SHA-256 of the source bytes and a separate SHA-256 of the exact fenced-body bytes after CRLF-to-LF normalization and any required final LF for Markdown framing. That framing LF is added only when the original source lacks one and is excluded from the source-byte hash. Package inventory rows point to the applicable text block.
 
 <a id="005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d"></a>
 ### 005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d — source-byte SHA-256 005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d; LF-normalized fenced-body SHA-256 005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d
