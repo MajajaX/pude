@@ -6,12 +6,20 @@ on:
   workflow_dispatch:
   # CI runs these checks when dependency files change, and releases always run them.
   workflow_call:
+    inputs:
+      skip_cargo:
+        type: boolean
+        default: false
+      skip_npm:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   cargo-deny:
+    if: ${{ !inputs.skip_cargo }}
     name: Rust advisories, licenses and sources (${{ matrix.target }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -30,6 +38,7 @@ jobs:
           arguments: --all-features --target ${{ matrix.target }}
 
   npm-audit:
+    if: ${{ !inputs.skip_npm }}
     name: npm advisories
     runs-on: ubuntu-latest
     timeout-minutes: 10

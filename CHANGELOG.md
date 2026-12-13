@@ -8,6 +8,8 @@ All notable changes to `pude` are recorded here. The format follows
 
 ### Security
 
+- Updated `serde_json` to 1.0.157, the `serde` crates to 1.0.230 and
+  `pin-project-lite` to 0.2.19 to clear the reported advisories and yanked versions.
 - Updated the locked `url` dependency to 2.5.9 for
   [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html) and `cookie`
   to 0.18.3 for [RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594.html).
@@ -16,8 +18,9 @@ All notable changes to `pude` are recorded here. The format follows
 
 - CI: Dependabot no longer opens major `solid-js` updates; moving to solid-js 2 needs
   a planned migration because `vite-plugin-solid` does not support it yet.
-- CI: installing the browsers' system packages allows 7 minutes per attempt, and a retry
-  waits for an earlier attempt's package install to finish instead of failing at once.
+- CI selects browser, native, Node compatibility and dependency checks by changed
+  files. Dependabot updates run the affected checks on the synced notice commit.
+  Release validation requires every Node version, Rust platform and dependency check.
 - Website: `npm run web:build:deploy` asks GitHub whether the version is published and
   builds with that release's URL, so the release URL no longer has to be set in
   Cloudflare for every release. After a release is published, the release workflow
@@ -25,6 +28,9 @@ All notable changes to `pude` are recorded here. The format follows
 
 ### Fixed
 
+- Linux CI lets apt retry downloads without starting competing installations.
+  Terminal tests wait for a complete child PID and Git cleanup tests recognize
+  exited process groups on macOS.
 - An open Markdown preview shows the whole file after another tool changes it. Before,
   the first preview of a file could keep only as much of the new text as the old file
   had, so text added at the end did not appear until the preview was turned off and on.
