@@ -6559,6 +6559,14 @@ export default function App() {
         target?.tagName === "SELECT")
     ) {
       openFolderChord = null;
+      const shortcut = target.closest(".env-table") ? editorShortcut(event, isMacPlatform()) : undefined;
+      if (shortcut === "save" || shortcut === "saveAs" || shortcut === "saveAll") {
+        event.preventDefault();
+        // .env table cells write to the document when they lose focus, so commit the edited cell first.
+        target.blur();
+        runEditorShortcut(shortcut);
+        if (target.isConnected) target.focus({ preventScroll: true });
+      }
       return;
     }
     const chord = advanceOpenFolderChord(openFolderChord, event, windowPlatform);

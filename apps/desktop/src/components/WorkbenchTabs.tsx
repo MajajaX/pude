@@ -1,7 +1,8 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Show, createEffect, createMemo, createSignal } from "solid-js";
 import type { EditorTab } from "../types";
 import { Icon, LanguageIcon, languageIconForPath } from "./Icons";
 import { tabNavigationAction, tabRovingIndex } from "../lib/tab-navigation";
+import { revealSelectedTab, scrollTabs } from "../lib/tab-scroll";
 import { t } from "../lib/i18n";
 
 export const WORKBENCH_EDITOR_PANEL_ID = "workbench-editor-panel";
@@ -37,13 +38,17 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
     return keys;
   };
 
-  const selectedTabKey = (): TabKey | undefined => {
+  const selectedTabKey = createMemo((): TabKey | undefined => {
     if (props.historyTabOpen && props.historySelected) return "history";
     if (props.activeTabId && !props.historySelected && props.tabs.some((tab) => tab.id === props.activeTabId)) {
       return `file:${props.activeTabId}`;
     }
     return undefined;
-  };
+  });
+
+  createEffect(() => {
+    if (selectedTabKey() && tablistElement) revealSelectedTab(tablistElement);
+  });
 
   const rovingTabIndex = () => {
     const keys = tabKeys();
@@ -144,6 +149,7 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
       aria-label={t("Open tabs")}
       aria-orientation="horizontal"
       tabIndex={-1}
+      on:wheel={scrollTabs}
       onFocusIn={rememberFocusedTab}
     >
       <For each={props.tabs}>

@@ -37,6 +37,10 @@ All notable changes to `pude` are recorded here. The format follows
 - Markdown preview numbers a list from the number its first item uses, and shows
   indented list items as a list nested under the item above them. Before, a numbered
   list whose items had indented bullets restarted at 1 for every item.
+- Project and file tabs now scroll horizontally with the mouse wheel and reveal
+  the selected tab and its close button when the row overflows.
+- `.env` table: Cmd/Ctrl+S, Save As and Save All work while a name or value field has
+  focus, and save the text being typed, including a new variable's row.
 
 ## [0.1.10] - 2026-11-20
 
