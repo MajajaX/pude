@@ -35,3 +35,9 @@ wildcards = "deny"
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+
+# notify 9 uses xxhash-rust for file content hashes. Its Boost license is bundled.
+[[licenses.exceptions]]
+name = "xxhash-rust"
+version = "=0.8.21"
+allow = ["BSL-1.0"]

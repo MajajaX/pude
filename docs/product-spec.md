@@ -1,6 +1,6 @@
 # pude product specification
 
-Implemented behavior for **0.1.10** and the unreleased changes listed in the changelog. Update this specification in the same change as
+Implemented behavior for **0.1.11** and the unreleased changes listed in the changelog. Update this specification in the same change as
 a feature or behavior change, together with the changelog, README and applicable
 English and Traditional Chinese website copy. User instructions live at
 [pude.dev/docs](https://pude.dev/docs) and [pude.dev/zh/docs](https://pude.dev/zh/docs).
@@ -11,6 +11,8 @@ coverage and no published installer yet.
 
 - A window can hold multiple project tabs. Each project retains its open files,
   unsaved edits, undo history, Git view and running terminals while inactive.
+- When project or file tabs overflow, the mouse wheel scrolls the row horizontally.
+  Selecting a tab brings it into view, including its close button.
 - A file opened in the editor starts at the top. Switching between file tabs returns
   each file to where it was scrolled.
 - Opening a folder reads its top level. Subfolders load on expansion and long

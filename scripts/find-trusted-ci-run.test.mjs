@@ -13,6 +13,9 @@ const fullSuite = [
   { name: "Rust (macos-latest)", conclusion: "success" },
   { name: "Rust (windows-latest)", conclusion: "success" },
   { name: "Security / npm advisories", conclusion: "success" },
+  { name: "Security / Rust advisories, licenses and sources (aarch64-apple-darwin)", conclusion: "success" },
+  { name: "Security / Rust advisories, licenses and sources (x86_64-pc-windows-msvc)", conclusion: "success" },
+  { name: "Security / Rust advisories, licenses and sources (x86_64-unknown-linux-gnu)", conclusion: "success" },
   { name: "Workflow lint", conclusion: "skipped" },
   { name: "CI result", conclusion: "success" },
   { name: "Deploy website", conclusion: "skipped" },
@@ -43,4 +46,10 @@ test("a run missing a whole group of jobs is not trusted", () => {
   assert.equal(isFullyValidated(fullSuite.filter((job) => !job.name.startsWith("Security"))), false);
   assert.equal(isFullyValidated(fullSuite.filter((job) => job.name !== "Desktop end-to-end")), false);
   assert.equal(isFullyValidated([]), false);
+});
+
+test("a partial matrix or a single dependency ecosystem cannot stand in for the release suite", () => {
+  for (const missing of fullSuite.filter((job) => job.conclusion === "success")) {
+    assert.equal(isFullyValidated(fullSuite.filter((job) => job !== missing)), false, missing.name);
+  }
 });

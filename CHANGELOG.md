@@ -6,18 +6,25 @@ All notable changes to `pude` are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-13
+
 ### Security
 
+- Updated `serde_json` to 1.0.157, the `serde` crates to 1.0.230 and
+  `pin-project-lite` to 0.2.19 to clear the reported advisories and yanked versions.
 - Updated the locked `url` dependency to 2.5.9 for
   [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html) and `cookie`
   to 0.18.3 for [RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594.html).
 
 ### Changed
 
+- Updated Tauri, notify, CodeMirror, SolidJS and build tools. The license inventory
+  includes the Boost Software License for the file watcher's xxhash-rust dependency.
 - CI: Dependabot no longer opens major `solid-js` updates; moving to solid-js 2 needs
   a planned migration because `vite-plugin-solid` does not support it yet.
-- CI: installing the browsers' system packages allows 7 minutes per attempt, and a retry
-  waits for an earlier attempt's package install to finish instead of failing at once.
+- CI selects browser, native, Node compatibility and dependency checks by changed
+  files. Dependabot updates run the affected checks on the synced notice commit.
+  Release validation requires every Node version, Rust platform and dependency check.
 - Website: `npm run web:build:deploy` asks GitHub whether the version is published and
   builds with that release's URL, so the release URL no longer has to be set in
   Cloudflare for every release. After a release is published, the release workflow
@@ -25,12 +32,19 @@ All notable changes to `pude` are recorded here. The format follows
 
 ### Fixed
 
+- Linux CI lets apt retry downloads without starting competing installations.
+  Terminal tests wait for a complete child PID and Git cleanup tests recognize
+  exited process groups on macOS.
 - An open Markdown preview shows the whole file after another tool changes it. Before,
   the first preview of a file could keep only as much of the new text as the old file
   had, so text added at the end did not appear until the preview was turned off and on.
 - Markdown preview numbers a list from the number its first item uses, and shows
   indented list items as a list nested under the item above them. Before, a numbered
   list whose items had indented bullets restarted at 1 for every item.
+- Project and file tabs now scroll horizontally with the mouse wheel and reveal
+  the selected tab and its close button when the row overflows.
+- `.env` table: Cmd/Ctrl+S, Save As and Save All work while a name or value field has
+  focus, and save the text being typed, including a new variable's row.
 
 ## [0.1.10] - 2026-11-20
 

@@ -3,7 +3,18 @@ import { pathToFileURL } from "node:url";
 
 // Workflow lint runs only for workflow changes, and the website deploy is opt-in.
 const jobsThatMayBeSkipped = ["Workflow lint", "Deploy website"];
-const jobsThatMustHaveRun = ["Web and tooling (", "Desktop end-to-end", "Rust formatting", "Rust (", "Security"];
+const jobsThatMustHaveRun = [
+  "Detect changes",
+  "CI result",
+  "Desktop end-to-end",
+  "Rust formatting",
+  ...[22, 24, 26].map((node) => `Web and tooling (Node ${node})`),
+  ...["ubuntu", "macos", "windows"].map((os) => `Rust (${os}-latest)`),
+  "Security / npm advisories",
+  ...["aarch64-apple-darwin", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"].map(
+    (target) => `Security / Rust advisories, licenses and sources (${target})`,
+  ),
+];
 
 /** A run is trusted only when the whole suite ran for its commit and every job succeeded. */
 export function isFullyValidated(jobs) {
@@ -11,9 +22,7 @@ export function isFullyValidated(jobs) {
   const everyJobPassed = jobs.every(
     (job) => job.conclusion === "success" || (job.conclusion === "skipped" && jobsThatMayBeSkipped.includes(job.name)),
   );
-  const everyRequiredJobPresent = jobsThatMustHaveRun.every((prefix) =>
-    jobs.some((job) => job.name.startsWith(prefix)),
-  );
+  const everyRequiredJobPresent = jobsThatMustHaveRun.every((name) => jobs.some((job) => job.name === name));
   return everyJobPassed && everyRequiredJobPresent;
 }
 

@@ -4,8 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Runs every job; the Dependabot notices workflow starts it after committing to a pull request.
   workflow_dispatch:
+    inputs:
+      dependabot_update:
+        description: Compare a synced Dependabot branch with main
+        type: boolean
+        default: false
   workflow_call:
 
 permissions:
@@ -24,28 +28,72 @@ jobs:
     permissions:
       contents: read
       pull-requests: read # Lists the files a pull request changes
+    env:
+      FULL_SUITE: >-
+        ${{ github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch'
+            && !(inputs.dependabot_update && startsWith(github.ref, 'refs/heads/dependabot/'))) }}
     outputs:
-      # Release calls (tag refs) and manual runs always run everything. Pull requests
-      # and pushes to main run what the changed files affect.
-      web: ${{ steps.filter.outcome == 'skipped' || steps.filter.outputs.web == 'true' }}
-      desktop: ${{ steps.filter.outcome == 'skipped' || steps.filter.outputs.desktop == 'true' }}
-      rust: ${{ steps.filter.outcome == 'skipped' || steps.filter.outputs.rust == 'true' }}
-      security: ${{ steps.filter.outcome == 'skipped' || steps.filter.outputs.security == 'true' }}
-      workflows: ${{ steps.filter.outcome == 'skipped' || steps.filter.outputs.workflows == 'true' }}
+      engines: ${{ env.FULL_SUITE == 'true' || github.event_name == 'push' || steps.filter.outputs.engines == 'true' }}
+      web: ${{ env.FULL_SUITE == 'true' || steps.filter.outputs.web == 'true' }}
+      desktop: ${{ env.FULL_SUITE == 'true' || steps.filter.outputs.desktop == 'true' }}
+      rust: ${{ env.FULL_SUITE == 'true' || steps.filter.outputs.rust == 'true' }}
+      cargo: ${{ env.FULL_SUITE == 'true' || steps.filter.outputs.cargo == 'true' }}
+      npm: ${{ env.FULL_SUITE == 'true' || steps.filter.outputs.npm == 'true' }}
+      workflows: ${{ env.FULL_SUITE == 'true' || steps.filter.outputs.workflows == 'true' }}
       site: ${{ steps.filter.outputs.site == 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The frontend sources are not in the rust filter: the web job builds and tests
-      # them on every pull request, and Rust only embeds the built output.
+      # A separate workflow updates stale Dependabot notices. Only skip an old
+      # commit once GitHub confirms that the pull request has moved on.
+      - name: Check for a superseding notice commit
+        id: notices
+        if: >-
+          github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+          && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node scripts/verify-notice-versions.mjs --write
+          if ! git diff --quiet -- THIRD_PARTY_NOTICES.md; then
+            for _ in {1..24}; do
+              current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha)
+              if [[ "$current" =~ ^[0-9a-f]{40}$ && "$current" != "$HEAD_SHA" ]]; then
+                echo "Checking the updated commit in a separate run."
+                echo "superseded=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              sleep 5
+            done
+            echo "::error::Notices still stale. Check the Dependabot notices workflow."
+            exit 1
+          fi
       - id: filter
-        if: github.ref_type != 'tag' && github.event_name != 'workflow_dispatch'
+        if: env.FULL_SUITE != 'true' && steps.notices.outputs.superseded != 'true'
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           filters: |
+            engines:
+              - 'scripts/**'
+              - 'package.json'
+              - 'package-lock.json'
+              - 'apps/*/package.json'
+              - '.github/workflows/ci.yml'
             web:
-              - 'apps/**'
+              - 'apps/web/**'
+              - 'apps/desktop/*'
+              - 'apps/desktop/src/**'
+              - 'apps/desktop/public/**'
+              - 'apps/desktop/scripts/**'
+              - 'apps/desktop/tests/**'
+              - 'apps/desktop/e2e/**'
+              - 'apps/desktop/src-tauri/Cargo.toml'
+              - 'apps/desktop/src-tauri/Cargo.lock'
+              - 'apps/desktop/src-tauri/tauri.conf.json'
+              - 'biome.json'
               - 'shared/**'
               - 'scripts/**'
               - 'package.json'
@@ -56,7 +104,11 @@ jobs:
               - 'wrangler.jsonc'
               - '.github/workflows/ci.yml'
             desktop:
-              - 'apps/desktop/**'
+              - 'apps/desktop/src/**'
+              - 'apps/desktop/e2e/**'
+              - 'apps/desktop/public/**'
+              - 'apps/desktop/*'
+              - 'apps/desktop/scripts/**'
               - 'shared/**'
               - 'package.json'
               - 'package-lock.json'
@@ -67,14 +119,18 @@ jobs:
               - 'scripts/run-rust-tests.mjs'
               - 'scripts/kill-process-tree.ps1'
               - 'rust-toolchain.toml'
-              - 'package.json'
-              - 'package-lock.json'
-              - 'apps/desktop/package.json'
               - '.github/workflows/ci.yml'
-            security:
+            cargo:
+              - 'apps/desktop/src-tauri/Cargo.toml'
               - 'apps/desktop/src-tauri/Cargo.lock'
-              - 'package-lock.json'
               - 'apps/desktop/src-tauri/deny.toml'
+              - '.github/workflows/ci.yml'
+              - '.github/workflows/security.yml'
+            npm:
+              - 'package.json'
+              - 'apps/*/package.json'
+              - 'package-lock.json'
+              - '.github/workflows/ci.yml'
               - '.github/workflows/security.yml'
             workflows:
               - '.github/**'
@@ -94,7 +150,7 @@ jobs:
       fail-fast: false
       matrix:
         # The supported engine lines in package.json; 24 is the development baseline.
-        node: [22, 24, 26]
+        node: ${{ fromJSON(needs.changes.outputs.engines == 'true' && '[22,24,26]' || '[24]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -127,7 +183,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.desktop == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -152,24 +208,23 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ steps.playwright.outputs.os }}-${{ steps.playwright.outputs.version }}
-      # A timed-out attempt cannot stop the apt-get that sudo started, so the next attempt
-      # waits for its dpkg lock instead of failing at once.
-      - name: Make apt downloads fail fast and retry
-        run: printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nDPkg::Lock::Timeout "300";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-network >/dev/null
+      # Let apt retry downloads itself. Killing Playwright mid-install can
+      # leave its privileged apt child holding the dpkg lock for every retry.
+      - name: Install Playwright system dependencies
+        timeout-minutes: 20
+        run: |
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nDPkg::Lock::Timeout "300";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-network >/dev/null
+          npx --no-install playwright install-deps chromium webkit
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        timeout-minutes: 25
-        run: bash scripts/ci-retry.sh 3 420 npx playwright install --with-deps --only-shell chromium webkit
-      - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        timeout-minutes: 25
-        run: bash scripts/ci-retry.sh 3 420 npx playwright install-deps chromium webkit
+        run: bash scripts/ci-retry.sh 3 300 npx --no-install playwright install --only-shell chromium webkit
       - run: npm run test:e2e --workspace @pude/desktop
       # Also uploaded when a retry passed, so the trace of the flaky attempt can be inspected.
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
+          retention-days: 7
           path: |
             apps/desktop/playwright-report
             apps/desktop/test-results
@@ -213,9 +268,9 @@ jobs:
         if: runner.os == 'Linux'
         timeout-minutes: 15
         run: |
-          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-network >/dev/null
-          bash scripts/ci-retry.sh 3 120 sudo apt-get update
-          bash scripts/ci-retry.sh 3 240 sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nDPkg::Lock::Timeout "300";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-network >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: apps/desktop/src-tauri
@@ -236,11 +291,14 @@ jobs:
   security:
     name: Security
     needs: changes
-    if: needs.changes.outputs.security == 'true'
+    if: needs.changes.outputs.cargo == 'true' || needs.changes.outputs.npm == 'true'
     permissions:
       contents: read
     # actionlint cannot parse the `$/` self-repository form yet (rhysd/actionlint#711).
     uses: ./.github/workflows/security.yml # zizmor: ignore[self-repository]
+    with:
+      skip_cargo: ${{ needs.changes.outputs.cargo != 'true' }}
+      skip_npm: ${{ needs.changes.outputs.npm != 'true' }}
 
   workflow-lint:
     name: Workflow lint
@@ -257,7 +315,7 @@ jobs:
       - uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # 1.7.12
         with:
           args: -color
-      - uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: 1.31.0
           advanced-security: false

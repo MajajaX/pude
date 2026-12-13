@@ -25,11 +25,19 @@ You need:
 - The platform prerequisites listed in the
   [Tauri documentation](https://v2.tauri.app/start/prerequisites/).
 
-Pull requests run CI on macOS, Windows and Linux, but run the checks locally before
-pushing changes. Pushes to `main` run only the jobs the changed files affect, and a
-newer push cancels the older `main` run. Rust lints (`-D warnings`) must pass on all
-three platforms, and dependency or lockfile changes also run the security checks
-(`cargo deny` and `npm audit`), which a pull request cannot merge without.
+Run the affected checks locally before pushing. Branch protection requires
+`CI result`, which collects the jobs selected by the changed files. A newer push
+cancels the previous run for the same pull request or `main`.
+
+- Web and tooling checks use Node 24 on ordinary pull requests. Changes to package
+  manifests, the npm lockfile, root scripts or CI also test Node 22 and 26.
+  Pushes to `main` use all three versions whenever web checks run.
+- Desktop UI changes run Chromium and WebKit. Native Rust changes run formatting,
+  Clippy with `-D warnings` and isolated tests on macOS, Windows and Linux.
+- npm and Cargo changes run the corresponding dependency checks. Scheduled checks
+  cover both ecosystems. A normal manual CI run and release validation run the full
+  suite. Only complete, successful `main` runs can be reused for a release.
+
 The following operating systems describe the development
 verification baseline and do not promise support for every OS release, distribution,
 or CPU architecture.
@@ -74,7 +82,10 @@ version, confirm compatibility with the affected workspaces, and include the loc
 in the same pull request. Run `npm run notices:sync` afterwards so `THIRD_PARTY_NOTICES.md`
 lists the locked versions; a new direct dependency also needs its own row with a checked
 license. On Dependabot pull requests, the Dependabot notices workflow commits the synced
-versions and starts CI for that commit.
+versions and starts CI for that commit using the diff against `main`. When the
+notices are stale, CI waits up to two minutes for the pull request head to change
+before skipping the superseded commit. If the head stays unchanged, inspect the
+Dependabot notices run for a missing license row or a failed push.
 
 ## Common commands
 

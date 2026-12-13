@@ -3304,7 +3304,7 @@ mod tests {
             return Ok(true);
         }
         let error = io::Error::last_os_error();
-        if error.raw_os_error() == Some(libc::ESRCH) {
+        if crate::process_group::is_group_gone(&error) {
             Ok(false)
         } else {
             Err(error)

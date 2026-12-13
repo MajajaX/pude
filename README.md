@@ -58,6 +58,7 @@ permission).
 
 - **Project tabs** — open several folders in one window. Each project keeps its own
   files, unsaved edits, undo history, Git view and terminals.
+  Use the mouse wheel over either the project or file tab bar to scroll sideways.
 - **Workspaces** — show several folders in one project tab with **File > Add folder
   to workspace…**, and save them as a `.pdw` workspace file to reopen later. A new tab
   lists recent folders and recent workspaces separately; right-click pude in the

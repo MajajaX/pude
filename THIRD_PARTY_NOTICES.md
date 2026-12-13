@@ -35,7 +35,7 @@ The versions and license identifiers below come from the matching `packages["nod
 | Package | Locked version | License identifier | Upstream source | Used by |
 | --- | ---: | --- | --- | --- |
 | `@codemirror/autocomplete` | 6.20.4 | MIT | [repository](https://code.haverbeke.berlin/codemirror/autocomplete) | desktop runtime |
-| `@codemirror/commands` | 6.11.1 | MIT | [repository](https://code.haverbeke.berlin/codemirror/commands) | desktop runtime |
+| `@codemirror/commands` | 6.11.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/commands) | desktop runtime |
 | `@codemirror/lang-cpp` | 6.0.3 | MIT | [repository](https://github.com/codemirror/lang-cpp) | desktop runtime |
 | `@codemirror/lang-css` | 6.3.1 | MIT | [repository](https://github.com/codemirror/lang-css) | desktop runtime |
 | `@codemirror/lang-go` | 6.0.1 | MIT | [repository](https://github.com/codemirror/lang-go) | desktop runtime |
@@ -44,24 +44,24 @@ The versions and license identifiers below come from the matching `packages["nod
 | `@codemirror/lang-javascript` | 6.2.5 | MIT | [repository](https://github.com/codemirror/lang-javascript) | desktop runtime |
 | `@codemirror/lang-json` | 6.0.2 | MIT | [repository](https://github.com/codemirror/lang-json) | desktop runtime |
 | `@codemirror/legacy-modes` | 6.5.5 | MIT | [repository](https://code.haverbeke.berlin/codemirror/legacy-modes) | desktop runtime |
-| `@codemirror/lang-markdown` | 6.5.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/lang-markdown) | desktop runtime |
+| `@codemirror/lang-markdown` | 6.5.3 | MIT | [repository](https://code.haverbeke.berlin/codemirror/lang-markdown) | desktop runtime |
 | `@codemirror/lang-python` | 6.2.1 | MIT | [repository](https://github.com/codemirror/lang-python) | desktop runtime |
 | `@codemirror/lang-rust` | 6.0.2 | MIT | [repository](https://github.com/codemirror/lang-rust) | desktop runtime |
 | `@codemirror/lang-sql` | 6.10.0 | MIT | [repository](https://github.com/codemirror/lang-sql) | desktop runtime |
 | `@codemirror/lang-yaml` | 6.1.3 | MIT | [repository](https://github.com/codemirror/lang-yaml) | desktop runtime |
 | `@codemirror/language` | 6.13.1 | MIT | [repository](https://code.haverbeke.berlin/codemirror/language) | desktop runtime |
-| `@codemirror/search` | 6.7.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/search) | desktop runtime |
+| `@codemirror/search` | 6.7.3 | MIT | [repository](https://code.haverbeke.berlin/codemirror/search) | desktop runtime |
 | `@codemirror/state` | 6.7.6 | MIT | [repository](https://code.haverbeke.berlin/codemirror/state) | desktop runtime |
 | `@codemirror/theme-one-dark` | 6.1.3 | MIT | [repository](https://github.com/codemirror/theme-one-dark) | desktop runtime |
-| `@codemirror/view` | 6.43.15 | MIT | [repository](https://code.haverbeke.berlin/codemirror/view) | desktop runtime |
+| `@codemirror/view` | 6.44.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/view) | desktop runtime |
 | `@fontsource-variable/inter` | 5.3.0 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled UI font) |
 | `@fontsource-variable/jetbrains-mono` | 5.3.0 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled code font) |
-| `@tauri-apps/api` | 2.12.4 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop runtime |
+| `@tauri-apps/api` | 2.13.0 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop runtime |
 | `@xterm/addon-fit` | 0.11.0 | MIT | [repository](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit) | desktop runtime |
 | `@xterm/addon-search` | 0.16.0 | MIT | [repository](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-search) | desktop runtime |
 | `@xterm/xterm` | 6.0.0 | MIT | [repository](https://github.com/xtermjs/xterm.js) | desktop runtime |
 | `codemirror` | 6.0.2 | MIT | [repository](https://github.com/codemirror/basic-setup) | desktop runtime |
-| `solid-js` | 1.9.19 | MIT | [repository](https://github.com/solidjs/solid) | desktop and web runtime |
+| `solid-js` | 1.9.20 | MIT | [repository](https://github.com/solidjs/solid) | desktop and web runtime |
 
 ### Build, type and test tools
 
@@ -69,17 +69,17 @@ Not all of these packages reach the runtime bundle, but they take part in buildi
 
 | Package | Locked version | License identifier | Upstream source | Used by |
 | --- | ---: | --- | --- | --- |
-| `@tauri-apps/cli` | 2.12.4 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop build |
+| `@tauri-apps/cli` | 2.13.0 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop build |
 | `@xterm/headless` | 6.0.0 | MIT | [repository](https://github.com/xtermjs/xterm.js) | desktop test |
 | `fake-indexeddb` | 6.2.8 | Apache-2.0 | [repository](https://github.com/dumbmatter/fakeIndexedDB) | desktop test |
-| `@types/node` | 26.6.6 | MIT | [repository](https://github.com/DefinitelyTyped/DefinitelyTyped) | desktop and web typecheck |
+| `@types/node` | 26.6.11 | MIT | [repository](https://github.com/DefinitelyTyped/DefinitelyTyped) | desktop and web typecheck |
 | `typescript` | 7.0.2 | Apache-2.0 | [repository](https://github.com/microsoft/TypeScript) | desktop and web build |
-| `vite` | 8.3.8 | MIT | [repository](https://github.com/vitejs/vite) | desktop and web build |
-| `vite-plugin-solid` | 2.11.16 | MIT | [repository](https://github.com/solidjs/vite-plugin-solid) | desktop and web build |
-| `vitest` | 5.1.0 | MIT | [repository](https://github.com/vitest-dev/vitest) | desktop test |
-| `@playwright/test` | 1.65.0 | Apache-2.0 | [repository](https://github.com/microsoft/playwright) | desktop end-to-end test |
-| `@biomejs/biome` | 2.6.6 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
-| `wrangler` | 4.160.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
+| `vite` | 8.4.0 | MIT | [repository](https://github.com/vitejs/vite) | desktop and web build |
+| `vite-plugin-solid` | 2.11.17 | MIT | [repository](https://github.com/solidjs/vite-plugin-solid) | desktop and web build |
+| `vitest` | 5.1.2 | MIT | [repository](https://github.com/vitest-dev/vitest) | desktop test |
+| `@playwright/test` | 1.65.2 | Apache-2.0 | [repository](https://github.com/microsoft/playwright) | desktop end-to-end test |
+| `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
+| `wrangler` | 4.170.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
 
 ### npm review limits
 
@@ -91,20 +91,20 @@ The license identifiers below come from the published `Cargo.toml` metadata of t
 
 | Crate | Locked version | License identifier | Upstream source | Used by |
 | --- | ---: | --- | --- | --- |
-| `tauri` | 2.12.5 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri/2.12.5) · [repository](https://github.com/tauri-apps/tauri) | runtime |
+| `tauri` | 2.12.6 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri/2.12.6) · [repository](https://github.com/tauri-apps/tauri) | runtime |
 | `tauri-plugin-single-instance` | 2.5.5 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-plugin-single-instance/2.5.5) · [repository](https://github.com/tauri-apps/plugins-workspace) | runtime (ST-07 single instance) |
 | `tauri-plugin-updater` | 2.14.1 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-plugin-updater/2.14.1) · [repository](https://github.com/tauri-apps/plugins-workspace) | runtime |
-| `tauri-build` | 2.7.5 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-build/2.7.5) · [repository](https://github.com/tauri-apps/tauri) | build dependency |
+| `tauri-build` | 2.7.6 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-build/2.7.6) · [repository](https://github.com/tauri-apps/tauri) | build dependency |
 | `cap-std` | 4.0.3 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/cap-std/4.0.3) · [repository](https://github.com/bytecodealliance/cap-std) | runtime |
 | `libc` | 0.2.191 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/libc/0.2.191) · [repository](https://github.com/rust-lang/libc) | runtime |
 | `memchr` | 2.8.3 | Unlicense OR MIT | [crates.io](https://crates.io/crates/memchr/2.8.3) · [repository](https://github.com/BurntSushi/memchr) | runtime |
-| `notify` | 8.2.2 | CC0-1.0 | [crates.io](https://crates.io/crates/notify/8.2.2) · [repository](https://github.com/notify-rs/notify) | runtime |
+| `notify` | 9.0.0 | CC0-1.0 | [crates.io](https://crates.io/crates/notify/9.0.0) · [repository](https://github.com/notify-rs/notify) | runtime |
 | `portable-pty` | 0.9.0 | MIT | [crates.io](https://crates.io/crates/portable-pty/0.9.0) · [repository](https://github.com/wezterm/wezterm) | runtime |
 | `reqwest` | 0.13.5 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/reqwest/0.13.5) · [repository](https://github.com/seanmonstar/reqwest) | runtime |
 | `rfd` | 0.18.0 | MIT | [crates.io](https://crates.io/crates/rfd/0.18.0) · [repository](https://github.com/PolyMeilex/rfd) | runtime |
 | `rustls` | 0.23.46 | Apache-2.0 OR ISC OR MIT | [crates.io](https://crates.io/crates/rustls/0.23.46) · [repository](https://github.com/rustls/rustls) | runtime |
-| `serde` | 1.0.229 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde/1.0.229) · [repository](https://github.com/serde-rs/serde) | runtime |
-| `serde_json` | 1.0.154 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde_json/1.0.154) · [repository](https://github.com/serde-rs/json) | runtime |
+| `serde` | 1.0.230 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde/1.0.230) · [repository](https://github.com/serde-rs/serde) | runtime |
+| `serde_json` | 1.0.157 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde_json/1.0.157) · [repository](https://github.com/serde-rs/json) | runtime |
 | `tokio` | 1.54.1 | MIT | [crates.io](https://crates.io/crates/tokio/1.54.1) · [repository](https://github.com/tokio-rs/tokio) | runtime |
 | `uuid` | 1.29.3 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/uuid/1.29.3) · [repository](https://github.com/uuid-rs/uuid) | runtime |
 | `windows` | 0.62.2 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/windows/0.62.2) · [repository](https://github.com/microsoft/windows-rs) | Windows runtime (taskbar Jump List) |

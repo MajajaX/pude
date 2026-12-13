@@ -307,3 +307,32 @@ test("an unsaved file is announced on its tab and its project tab", async ({ pag
   await expect(page.locator(".tabbar-tabs").getByRole("img", unsaved)).toBeVisible();
   await expect(page.locator(".project-tabs").getByRole("img", unsaved)).toBeVisible();
 });
+
+for (const kind of ["project", "file"]) {
+  test(`overflowing ${kind} tabs reveal the entire selection and scroll to both ends`, async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 720 });
+    await openProject(page);
+    const list = page.locator(kind === "project" ? ".project-tabs" : ".tabbar-tabs");
+    const tabs = list.locator(kind === "project" ? ".project-tab" : ".tab");
+    if (kind === "project") {
+      const add = page.getByRole("button", { name: "New tab", exact: true });
+      await page.addStyleTag({ content: ".project-tabs { max-width: 150px }" });
+      await add.click();
+    } else {
+      for (const name of ["main.ts", "editor.ts", "styles.css", "package.json", "README.md"]) {
+        await page.getByRole("treeitem", { name, exact: true }).getByRole("button", { name, exact: true }).click();
+      }
+    }
+    await expect(tabs.first()).not.toBeInViewport({ ratio: 0.99 });
+    await expect(tabs.last()).toBeInViewport({ ratio: 0.99 });
+    await list.hover();
+    await page.mouse.wheel(0, -2000);
+    await expect(tabs.first()).toBeInViewport({ ratio: 0.99 });
+    await page.mouse.wheel(0, 2000);
+    await expect(tabs.last()).toBeInViewport({ ratio: 0.99 });
+    await tabs.last().getByRole("tab").press("Home");
+    await expect(tabs.first()).toBeInViewport({ ratio: 0.99 });
+    await tabs.first().getByRole("tab").press("End");
+    await expect(tabs.last()).toBeInViewport({ ratio: 0.99 });
+  });
+}

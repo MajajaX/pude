@@ -2,6 +2,7 @@ import { For, Show, createEffect, createMemo, createSignal } from "solid-js";
 import { Icon } from "./Icons";
 import type { ProjectTab } from "../lib/project-tabs";
 import { tabNavigationAction } from "../lib/tab-navigation";
+import { revealSelectedTab, scrollTabs } from "../lib/tab-scroll";
 import { t } from "../lib/i18n";
 
 export function ProjectTabs(props: {
@@ -22,13 +23,7 @@ export function ProjectTabs(props: {
   createEffect(() => {
     const id = props.activeId;
     projectIds();
-    if (!id) return;
-    requestAnimationFrame(() => {
-      const selected = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(
-        (button) => button.dataset.projectId === id,
-      );
-      selected?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
+    if (id) revealSelectedTab(list);
   });
   const keyDown = (event: KeyboardEvent, id: string) => {
     const index = props.projects.findIndex((project) => project.id === id);
@@ -57,7 +52,7 @@ export function ProjectTabs(props: {
   };
   return (
     <div class="project-tabs-container">
-      <div class="project-tabs" ref={list} role="tablist" aria-label={t("Projects")}>
+      <div class="project-tabs" ref={list} on:wheel={scrollTabs} role="tablist" aria-label={t("Projects")}>
         <For each={projectIds()}>
           {(id) => {
             const project = () =>
