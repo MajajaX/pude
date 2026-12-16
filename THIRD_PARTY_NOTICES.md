@@ -54,8 +54,8 @@ The versions and license identifiers below come from the matching `packages["nod
 | `@codemirror/state` | 6.7.6 | MIT | [repository](https://code.haverbeke.berlin/codemirror/state) | desktop runtime |
 | `@codemirror/theme-one-dark` | 6.1.3 | MIT | [repository](https://github.com/codemirror/theme-one-dark) | desktop runtime |
 | `@codemirror/view` | 6.44.2 | MIT | [repository](https://code.haverbeke.berlin/codemirror/view) | desktop runtime |
-| `@fontsource-variable/inter` | 5.3.0 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled UI font) |
-| `@fontsource-variable/jetbrains-mono` | 5.3.0 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled code font) |
+| `@fontsource-variable/inter` | 5.3.1 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled UI font) |
+| `@fontsource-variable/jetbrains-mono` | 5.3.1 | OFL-1.1 | [repository](https://github.com/fontsource/font-files) | desktop runtime (bundled code font) |
 | `@tauri-apps/api` | 2.13.0 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop runtime |
 | `@xterm/addon-fit` | 0.11.0 | MIT | [repository](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit) | desktop runtime |
 | `@xterm/addon-search` | 0.16.0 | MIT | [repository](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-search) | desktop runtime |
@@ -71,15 +71,15 @@ Not all of these packages reach the runtime bundle, but they take part in buildi
 | --- | ---: | --- | --- | --- |
 | `@tauri-apps/cli` | 2.13.0 | Apache-2.0 OR MIT | [repository](https://github.com/tauri-apps/tauri) | desktop build |
 | `@xterm/headless` | 6.0.0 | MIT | [repository](https://github.com/xtermjs/xterm.js) | desktop test |
-| `fake-indexeddb` | 6.2.8 | Apache-2.0 | [repository](https://github.com/dumbmatter/fakeIndexedDB) | desktop test |
+| `fake-indexeddb` | 6.2.9 | Apache-2.0 | [repository](https://github.com/dumbmatter/fakeIndexedDB) | desktop test |
 | `@types/node` | 26.6.11 | MIT | [repository](https://github.com/DefinitelyTyped/DefinitelyTyped) | desktop and web typecheck |
 | `typescript` | 7.0.2 | Apache-2.0 | [repository](https://github.com/microsoft/TypeScript) | desktop and web build |
-| `vite` | 8.4.0 | MIT | [repository](https://github.com/vitejs/vite) | desktop and web build |
+| `vite` | 8.4.2 | MIT | [repository](https://github.com/vitejs/vite) | desktop and web build |
 | `vite-plugin-solid` | 2.11.17 | MIT | [repository](https://github.com/solidjs/vite-plugin-solid) | desktop and web build |
 | `vitest` | 5.1.2 | MIT | [repository](https://github.com/vitest-dev/vitest) | desktop test |
 | `@playwright/test` | 1.65.2 | Apache-2.0 | [repository](https://github.com/microsoft/playwright) | desktop end-to-end test |
-| `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
-| `wrangler` | 4.170.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
+| `@biomejs/biome` | 2.6.10 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
+| `wrangler` | 4.172.1 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
 
 ### npm review limits
 
