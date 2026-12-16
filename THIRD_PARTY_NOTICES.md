@@ -107,7 +107,7 @@ The license identifiers below come from the published `Cargo.toml` metadata of t
 | `serde_json` | 1.0.157 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde_json/1.0.157) · [repository](https://github.com/serde-rs/json) | runtime |
 | `tokio` | 1.54.1 | MIT | [crates.io](https://crates.io/crates/tokio/1.54.1) · [repository](https://github.com/tokio-rs/tokio) | runtime |
 | `uuid` | 1.29.3 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/uuid/1.29.3) · [repository](https://github.com/uuid-rs/uuid) | runtime |
-| `windows` | 0.62.2 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/windows/0.62.2) · [repository](https://github.com/microsoft/windows-rs) | Windows runtime (taskbar Jump List) |
+| `windows` | 0.101.0 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/windows/0.101.0) · [repository](https://github.com/microsoft/windows-rs) | Windows runtime (taskbar Jump List) |
 
 ### Cargo review limits and the 2026-09-27 snapshot
 
