@@ -4,7 +4,7 @@
 
 use notify::{RecursiveMode, Watcher};
 use rfd::FileDialog;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::ffi::OsString;
 use std::fs::{self, File, OpenOptions};
@@ -65,6 +65,7 @@ mod process_group;
 mod project_search;
 mod python_environment;
 mod startup_timeline;
+mod system_terminal;
 mod terminal;
 mod watcher;
 mod workspace_file;
@@ -1760,14 +1761,50 @@ fn encode_url_query_value(value: &str) -> String {
     encoded
 }
 
+/// What a new window opens: a folder or workspace file, the project's other folders, and
+/// files.
+#[derive(Default)]
+struct WindowContents {
+    workspace: Option<String>,
+    folders: Vec<String>,
+    files: Vec<String>,
+}
+
+/// The page a new window loads, with what it opens in its query.
+fn editor_window_url(contents: &WindowContents) -> String {
+    let mut url = format!(
+        "index.html?workspace={}",
+        contents
+            .workspace
+            .as_deref()
+            .map(encode_url_query_value)
+            .unwrap_or_default()
+    );
+    for (key, paths) in [("folder", &contents.folders), ("file", &contents.files)] {
+        for path in paths {
+            url.push_str(&format!("&{key}={}", encode_url_query_value(path)));
+        }
+    }
+    url
+}
+
 fn create_editor_window(app: &AppHandle, workspace: Option<&str>) -> Result<(), String> {
+    let contents = WindowContents {
+        workspace: workspace.map(str::to_string),
+        ..WindowContents::default()
+    };
+    open_editor_window(app, &contents, None)
+}
+
+fn open_editor_window(
+    app: &AppHandle,
+    contents: &WindowContents,
+    position: Option<WindowPosition>,
+) -> Result<(), String> {
     let quit_gate = app.state::<QuitGateState>();
     quit_gate.reserve_window_creation()?;
     let label = format!("pude-{}", Uuid::new_v4());
-    let url = workspace.map_or_else(
-        || "index.html?workspace=".to_string(),
-        |path| format!("index.html?workspace={}", encode_url_query_value(path)),
-    );
+    let url = editor_window_url(contents);
     // The window shows at once; the dark background and the page's startup skeleton cover the
     // time until the first render.
     let builder = tauri::WebviewWindowBuilder::new(app, label, tauri::WebviewUrl::App(url.into()))
@@ -1778,6 +1815,10 @@ fn create_editor_window(app: &AppHandle, workspace: Option<&str>) -> Result<(), 
         .decorations(cfg!(target_os = "macos"))
         .shadow(true)
         .background_color(tauri::window::Color(0x10, 0x12, 0x14, 0xff));
+    let builder = match position {
+        Some(position) => builder.position(position.x, position.y),
+        None => builder,
+    };
     // macOS keeps its native rounded window and traffic lights; the web header extends under the title bar.
     #[cfg(target_os = "macos")]
     let builder = builder
@@ -1794,13 +1835,46 @@ fn create_editor_window(app: &AppHandle, workspace: Option<&str>) -> Result<(), 
     result
 }
 
+/// Where a new window's top-left corner goes, in logical screen pixels.
+#[derive(Clone, Copy, Debug, Deserialize)]
+struct WindowPosition {
+    x: f64,
+    y: f64,
+}
+
+/// Folders and files a new window opens with its project; a project moved to its own window
+/// brings its tabs.
+const MAX_NEW_WINDOW_PATHS: usize = 200;
+
 #[tauri::command(async)]
-fn open_new_window(app: AppHandle, workspace: Option<String>) -> Result<(), String> {
+fn open_new_window(
+    app: AppHandle,
+    workspace: Option<String>,
+    folders: Option<Vec<String>>,
+    files: Option<Vec<String>>,
+    position: Option<WindowPosition>,
+) -> Result<(), String> {
     let workspace = workspace
         .as_deref()
         .map(launcher_menu::checked_launch_path)
         .transpose()?;
-    create_editor_window(&app, workspace.as_deref())
+    let (folders, files) = (folders.unwrap_or_default(), files.unwrap_or_default());
+    if folders.len() + files.len() > MAX_NEW_WINDOW_PATHS {
+        return Err("Too many files for a new window.".into());
+    }
+    // A folder or file deleted since it was opened is left out rather than failing the move.
+    let existing = |paths: Vec<String>| -> Vec<String> {
+        paths
+            .iter()
+            .filter_map(|path| launcher_menu::checked_launch_path(path).ok())
+            .collect()
+    };
+    let contents = WindowContents {
+        workspace,
+        folders: existing(folders),
+        files: existing(files),
+    };
+    open_editor_window(&app, &contents, position)
 }
 
 #[tauri::command]
@@ -3908,23 +3982,32 @@ fn consume_startup_folder(consumed: &Mutex<HashSet<String>>, label: &str) -> boo
         .insert(label.to_string())
 }
 
+/// The folder, workspace file or files this window opens when it starts: from its URL, the
+/// command line, or files opened from Finder before any window started.
 #[tauri::command(async)]
-async fn startup_folder(window: tauri::WebviewWindow) -> Option<String> {
+async fn startup_paths(window: tauri::WebviewWindow) -> Vec<launcher_menu::LaunchTarget> {
     if !consume_startup_folder(
         &window.state::<AppState>().startup_folder_consumed,
         window.label(),
     ) {
-        return None;
+        return Vec::new();
     }
+    let pending = launcher_menu::take_pending_opened_files();
     let window_url = window.url().ok();
     let has_workspace_query = window_url
         .as_ref()
         .is_some_and(|url| url.query_pairs().any(|(key, _)| key == "workspace"));
-    let window_workspace = window_url.and_then(|url| {
-        url.query_pairs()
-            .find(|(key, _)| key == "workspace")
-            .map(|(_, value)| decode_wire_path(value.as_ref()))
-    });
+    let query_paths = |name: &str| -> Vec<PathBuf> {
+        window_url.as_ref().map_or_else(Vec::new, |url| {
+            url.query_pairs()
+                .filter(|(key, _)| key == name)
+                .map(|(_, value)| decode_wire_path(value.as_ref()))
+                .collect()
+        })
+    };
+    let window_workspace = query_paths("workspace").into_iter().next();
+    let window_folders = query_paths("folder");
+    let window_files = query_paths("file");
     let command_line_workspace = if has_workspace_query {
         None
     } else {
@@ -3936,16 +4019,38 @@ async fn startup_folder(window: tauri::WebviewWindow) -> Option<String> {
         }
         .map(PathBuf::from)
     };
-    let candidate = window_workspace.or(command_line_workspace)?;
+    let candidate = window_workspace.or(command_line_workspace);
     // Path checks are blocking filesystem work; keep them off the async
     // runtime worker.
-    tauri::async_runtime::spawn_blocking(move || {
-        launcher_menu::existing_launch_path(&candidate)
-            .ok()
-            .map(|path| wire_path(&path))
+    let targets = tauri::async_runtime::spawn_blocking(move || {
+        let target = |path: PathBuf| {
+            launcher_menu::existing_launch_path(&path)
+                .and_then(|path| launcher_menu::launch_target(&path))
+                .ok()
+        };
+        let folders = window_folders
+            .into_iter()
+            .filter_map(target)
+            .filter(|folder| folder.kind == launcher_menu::LaunchKind::Folder)
+            .map(|folder| launcher_menu::LaunchTarget {
+                kind: launcher_menu::LaunchKind::WorkspaceFolder,
+                ..folder
+            });
+        let opened = candidate.and_then(target);
+        let folders: Vec<_> = if opened.is_some() {
+            folders.collect()
+        } else {
+            Vec::new()
+        };
+        opened
+            .into_iter()
+            .chain(folders)
+            .chain(window_files.into_iter().filter_map(target))
+            .collect::<Vec<_>>()
     })
     .await
-    .unwrap_or(None)
+    .unwrap_or_default();
+    targets.into_iter().chain(pending).collect()
 }
 
 #[tauri::command(async)]
@@ -4216,7 +4321,7 @@ fn main() {
         .invoke_handler({
             let handler: Box<dyn Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync> =
                 Box::new(tauri::generate_handler![
-                    startup_folder,
+                    startup_paths,
                     open_folder_dialog,
                     open_file_dialog,
                     save_file_dialog,
@@ -4268,9 +4373,11 @@ fn main() {
                     terminal::terminal_resize,
                     terminal::terminal_ack_output,
                     reveal_in_file_manager,
+                    system_terminal::open_in_system_terminal,
                     app_update::check_for_update,
                     app_update::download_update,
                     app_update::restart_to_update,
+                    app_update::open_release_page,
                     plugin_installer::inspect_plugin_dialog,
                     plugin_installer::recover_plugin_updates,
                     plugin_installer::commit_plugin_install,
@@ -4331,6 +4438,16 @@ fn main() {
         // The windows from tauri.conf.json are visible from creation, so the event loop starting is
         // the first moment one can be on screen.
         tauri::RunEvent::Ready => startup_timeline::record_window_shown(),
+        #[cfg(target_os = "macos")]
+        tauri::RunEvent::Opened { urls } => {
+            let window_started = !app
+                .state::<AppState>()
+                .startup_folder_consumed
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .is_empty();
+            launcher_menu::open_urls(app, urls, window_started);
+        }
         tauri::RunEvent::Exit => {
             join_window_cleanups(&app.state::<WindowCleanupRegistry>());
             app_update::install_on_exit(app);
@@ -4893,6 +5010,22 @@ mod startup_folder_tests {
         assert!(consume_startup_folder(&consumed, "other"));
         consumed.lock().unwrap().remove("main");
         assert!(consume_startup_folder(&consumed, "main"));
+    }
+
+    #[test]
+    fn new_window_url_carries_the_project_and_its_files() {
+        assert_eq!(
+            editor_window_url(&WindowContents::default()),
+            "index.html?workspace="
+        );
+        assert_eq!(
+            editor_window_url(&WindowContents {
+                workspace: Some("/work/my app".into()),
+                folders: vec!["/lib".into()],
+                files: vec!["/work/my app/a&b.md".into(), "/work/資料.txt".into()],
+            }),
+            "index.html?workspace=%2Fwork%2Fmy%20app&folder=%2Flib&file=%2Fwork%2Fmy%20app%2Fa%26b.md&file=%2Fwork%2F%E8%B3%87%E6%96%99.txt"
+        );
     }
 }
 

@@ -12,7 +12,17 @@ coverage and no published installer yet.
 - A window can hold multiple project tabs. Each project retains its open files,
   unsaved edits, undo history, Git view and running terminals while inactive.
 - When project or file tabs overflow, the mouse wheel scrolls the row horizontally.
+  Dragging a project or file tab with the left mouse button moves it; a line marks
+  where it lands, the row scrolls near its edges, and Escape cancels. Dragging with the
+  right mouse button scrolls the row; a right click without moving still opens the
+  tab's context menu. Tabs move with pointer events, so this works on Windows too.
   Selecting a tab brings it into view, including its close button.
+- Dropping a project tab well below the tab row, while a copy of the tab follows the
+  pointer, moves the project to a new window placed where it was dropped. The new
+  window opens the project's workspace file, or its folders, and its open files, with
+  the same file active. Its terminals end, as when the tab is closed. A project with
+  unsaved changes stays and asks for them to be saved first. The only project tab of a
+  window cannot be dragged out.
 - A file opened in the editor starts at the top. Switching between file tabs returns
   each file to where it was scrolled.
 - Opening a folder reads its top level. Subfolders load on expansion and long
@@ -22,6 +32,23 @@ coverage and no published installer yet.
   and Git without reloading the renderer or interrupting projects, unsaved edits or
   terminals. Editable fields and selected text keep the native menu. Reloading the renderer restores all checkpointed projects; a window
   consumes its startup launch request only once.
+- Right-click a file or folder for **Open in System Terminal**: the folder, or the
+  file's folder, opens in Terminal on macOS, the default terminal app on Windows (a new
+  console, which Windows 11 shows in Windows Terminal) or the first of
+  `x-terminal-emulator`, `gnome-terminal`, `konsole` and `xterm` on Linux.
+- A terminal, integrated or system, activates the nearest Python virtual environment
+  (`.venv`, `venv` or `env` with `pyvenv.cfg` and a Python executable) in its folder or
+  a parent folder up to the project folder; outside a project only its own folder is
+  checked. zsh, bash and fish start with pude's startup stand-ins that read the user's
+  own startup files first and then source the environment's activate script, so the
+  prompt shows it and it stays first on `PATH` after login profiles reorder it. Other
+  shells and Windows get `VIRTUAL_ENV` and the environment first on `PATH`, without
+  `PYTHONHOME`. The integrated terminal prints `Python environment active: <name>`.
+  On macOS, Terminal runs `cd` and `source` as typed commands, which needs permission
+  to control Terminal the first time (System Settings > Privacy & Security > Automation);
+  without an environment pude only asks Terminal to open the folder.
+  **Settings > Terminal > Activate Python virtual environments** (on by default) turns
+  this off for terminals started afterwards; open terminals keep their environment.
 - Dot files are visible by default and can be hidden in Settings. Hiding them never
   hides an opened folder, such as `~/.config` or a workspace folder named `.dotfiles`;
   only the dot files and folders inside it.
@@ -125,6 +152,12 @@ coverage and no published installer yet.
 - The menus show the same lists as Explorer's recent lists, updated when they
   change. The command-line forms are `pude --new-window` and
   `pude --reuse-window <folder or .pdw file>`. Linux has no launcher menu yet.
+- `pude path/to/file` opens a file as a tab of the active project in the last focused
+  window, or in a new window when none is open, which also restores the session. The
+  Windows installer adds **Open with pude** to the Explorer context menu of `.md` and
+  `.markdown` files, beside the one for folders, without changing their default app;
+  on macOS pude is listed in Finder's **Open With** menu for Markdown files. The
+  portable build adds no context menu entries.
 
 ## Project search
 
@@ -310,9 +343,18 @@ coverage and no published installer yet.
 - Local plugins use permission-reviewed sandboxed workers. The authoritative
   permission and API contract is [Plugin API 2](plugin-api-v2.md).
 - Settings, sessions and recovery remain local. There is no account, cloud sync
-  or telemetry. Startup update checks can be disabled. Download and installation
-  require user actions and verify an updater signature. Windows uses the raw NSIS
-  executable; macOS uses the signed/notarized app archive and DMG.
+  or telemetry. pude checks for updates 5 seconds after startup and, while it stays
+  open, once a day: every window looks each hour whether 24 hours have passed since the
+  last check of any window. **Settings > Check for updates automatically** turns both
+  off. Download and installation require user actions and verify an updater signature.
+  Windows uses the raw NSIS executable; macOS uses the signed/notarized app archive and
+  DMG.
+- Windows also has a portable build, `pude-windows-x64-portable.zip`, holding
+  `pude.exe`, `pude-terminal-bootstrap.exe` and the three legal files. It needs no
+  installation and keeps settings in the same place as the installed app. pude treats
+  itself as portable when no `uninstall.exe` is beside `pude.exe`; it then finds updates
+  as usual, but **Update [version]** and **Download update** open the release page
+  instead of installing.
 - The app bundle contains `LICENSE`, `THIRD_PARTY_NOTICES.md` and a shorter
   `THIRD_PARTY_LICENSES.md`. The bundled copy keeps every third-party license and
   notice text and lists the license of each package; the build generates it from the
@@ -324,7 +366,15 @@ coverage and no published installer yet.
   **Downloading…** becomes **Restart and update** when ready. Restart follows the
   existing unsaved-changes flow. Errors open About with details and a retry action.
   **Help > About pude** still provides manual checks and release notes. The status
-  button is transient; startup-check preferences remain local and persistent.
+  button is transient; update-check preferences remain local and persistent.
+- **Help > Release Notes** opens a **Release Notes** tab beside the file tabs with every
+  released version up to the running one, newest first, read from the changelog
+  bundled with the app, so it works offline: `CHANGELOG.md` for an English interface
+  and its Traditional Chinese copy `CHANGELOG.zh-Hant.md` for a Chinese one. Switching
+  the language reloads the open tab. The tab belongs to the project tab it was opened
+  in, is read-only, closes like other tabs and is not restored after a restart. The
+  first start of a newer version opens the tab
+  by itself in the first window that starts; a fresh installation does not.
 
 ## Validation and documentation
 

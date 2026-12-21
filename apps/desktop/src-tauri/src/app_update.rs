@@ -36,6 +36,8 @@ impl UpdateState {
 pub struct UpdateInfo {
     version: String,
     notes: Option<String>,
+    /// The portable build cannot install updates; it opens the release page instead.
+    manual: bool,
 }
 
 impl UpdateInfo {
@@ -43,8 +45,52 @@ impl UpdateInfo {
         Self {
             version: update.version.clone(),
             notes: update.body.clone(),
+            manual: is_portable(),
         }
     }
+}
+
+/// The Windows installer puts `uninstall.exe` next to pude.exe; the portable zip has none.
+fn is_portable() -> bool {
+    cfg!(windows)
+        && std::env::current_exe()
+            .ok()
+            .and_then(|executable| {
+                executable
+                    .parent()
+                    .map(|folder| folder.join("uninstall.exe"))
+            })
+            .is_some_and(|uninstaller| !uninstaller.exists())
+}
+
+const RELEASES_URL: &str = "https://github.com/MajajaX/pude/releases";
+
+/// Opens the GitHub release of `version` in the default browser.
+#[tauri::command(async)]
+pub fn open_release_page(version: String) -> Result<(), String> {
+    if version.is_empty()
+        || !version.chars().all(|character| {
+            character.is_ascii_alphanumeric() || matches!(character, '.' | '-' | '+')
+        })
+    {
+        return Err("The release version is not valid.".to_string());
+    }
+    let url = format!("{RELEASES_URL}/tag/v{version}");
+    let program = if cfg!(windows) {
+        "explorer"
+    } else if cfg!(target_os = "macos") {
+        "open"
+    } else {
+        "xdg-open"
+    };
+    let mut child = std::process::Command::new(program)
+        .arg(url)
+        .spawn()
+        .map_err(|_| "Unable to open the release page.".to_string())?;
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
+    Ok(())
 }
 
 #[tauri::command]
@@ -75,6 +121,12 @@ pub async fn check_for_update(
 
 #[tauri::command]
 pub async fn download_update(state: State<'_, UpdateState>) -> Result<(), String> {
+    if is_portable() {
+        return Err(
+            "The portable version cannot install updates. Download the new version instead."
+                .to_string(),
+        );
+    }
     let update = match &*state.stage()? {
         UpdateStage::Available(update) => update.clone(),
         UpdateStage::Downloaded(..) => return Ok(()),

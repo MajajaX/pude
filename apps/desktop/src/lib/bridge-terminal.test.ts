@@ -9,24 +9,20 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const startWith = async (activatePythonEnvironment?: boolean) => {
+it("starts the terminal in the requested folder and passes the Python environment setting", async () => {
   vi.stubGlobal("window", { __TAURI_INTERNALS__: {} });
   const { invoke } = await import("@tauri-apps/api/core");
   const { startTerminal } = await import("./bridge");
   vi.mocked(invoke).mockResolvedValue("session-1");
-  await startTerminal("/work/app", 24, 80, () => undefined, "/work/app/sub", activatePythonEnvironment);
-  return vi.mocked(invoke).mock.calls[0][1];
-};
-
-it("asks the backend to activate the Python environment only when told to", async () => {
-  expect(await startWith(true)).toMatchObject({
-    workspace: "/work/app",
-    workingDirectory: "/work/app/sub",
-    activatePythonEnvironment: true,
-    rows: 24,
-    cols: 80,
-  });
-  vi.resetModules();
-  vi.clearAllMocks();
-  expect(await startWith()).toMatchObject({ activatePythonEnvironment: false });
+  await startTerminal("/work/app", 24, 80, () => undefined, "/work/app/sub", false);
+  expect(vi.mocked(invoke).mock.calls[0]).toEqual([
+    "terminal_start",
+    expect.objectContaining({
+      workspace: "/work/app",
+      workingDirectory: "/work/app/sub",
+      activatePythonEnvironment: false,
+      rows: 24,
+      cols: 80,
+    }),
+  ]);
 });

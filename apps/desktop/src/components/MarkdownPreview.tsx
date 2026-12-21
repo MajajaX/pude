@@ -542,7 +542,23 @@ function parseMarkdownRange(boundedContent: string, inputTruncated: boolean): Ma
       continue;
     }
 
-    if (!flushList()) break;
+    // A wrapped line continues the open list item, as in CommonMark.
+    const openItem = listStack.at(-1)?.list.items.at(-1);
+    if (openItem) {
+      const text = `${openItem.text} ${line.trim()}`;
+      const tokens = parseInline(text);
+      if (!tokens) {
+        truncated = true;
+        stopped = true;
+        break;
+      }
+      listTokenCount += tokens.length - openItem.tokens.length;
+      listDomNodes += inlineCost(tokens) - inlineCost(openItem.tokens);
+      openItem.text = text;
+      openItem.tokens = tokens;
+      continue;
+    }
+
     paragraph.push(line.trim());
   }
 

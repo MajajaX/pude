@@ -151,6 +151,12 @@ export function SettingsDialog(props: {
             settings={props.settings}
             onChange={props.onChange}
           />
+          <Toggle
+            name="activatePythonEnvironments"
+            label={t("Activate Python virtual environments")}
+            settings={props.settings}
+            onChange={props.onChange}
+          />
 
           <h3 class="settings-dialog-section">{t("Saving")}</h3>
           <Toggle
@@ -201,7 +207,7 @@ export function SettingsDialog(props: {
           <h3 class="settings-dialog-section">{t("Updates")}</h3>
           <Toggle
             name="checkForUpdates"
-            label={t("Check for updates on startup")}
+            label={t("Check for updates automatically")}
             settings={props.settings}
             onChange={props.onChange}
           />

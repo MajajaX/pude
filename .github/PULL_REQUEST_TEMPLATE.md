@@ -27,7 +27,7 @@
 
 ## Documentation and release impact
 
-- [ ] I updated `docs/product-spec.md` and `CHANGELOG.md` for feature or behavior changes.
+- [ ] I updated `docs/product-spec.md`, `CHANGELOG.md` and `CHANGELOG.zh-Hant.md` for feature or behavior changes.
 - [ ] I synchronized the README and both English and Traditional Chinese website/user guides.
 - [ ] I updated affected shortcuts, settings, limits, permissions, persistence and platform notes.
 - [ ] I reviewed affected screenshots, SEO metadata, and third-party notices.

@@ -5,6 +5,7 @@ import {
   getAssetDownloadUrl,
   getSiteRelease,
   INSTALLERS,
+  WINDOWS_PORTABLE_ARCHIVE,
   REPOSITORY_URL,
   type InstallerPlatform,
 } from "../release-info";
@@ -98,6 +99,9 @@ export default function Footer() {
             <>
               <div class="download-links">
                 <a href={getAssetDownloadUrl(releaseUrl, INSTALLERS.windows)}>{t().cta.buttons.windows}</a>
+                <a href={getAssetDownloadUrl(releaseUrl, WINDOWS_PORTABLE_ARCHIVE)}>
+                  {t().cta.buttons.windowsPortable}
+                </a>
                 <a href={getAssetDownloadUrl(releaseUrl, INSTALLERS.macos)}>{t().cta.buttons.macos}</a>
               </div>
               <p class="cta-note">

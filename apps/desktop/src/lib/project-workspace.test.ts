@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  projectWindowContents,
   createProject,
   projectCacheBytes,
   projectHasDirtyTabs,
@@ -7,7 +8,7 @@ import {
   restoreProjectDocuments,
 } from "./project-workspace";
 import { createRestoreIntent, markRestoreTabStarted, markUserOpenedPath } from "./restore-state";
-import { createSessionMetadata } from "./session-storage-schema";
+import { createSessionMetadata, type PersistedTab, type ProjectSessionMetadata } from "./session-storage-schema";
 import type { EditorTab, ReadFileResult } from "../types";
 
 const root = { name: "workspace", path: "/workspace", kind: "directory" as const, expanded: true };
@@ -207,5 +208,35 @@ describe("parked project documents", () => {
     expect(await restoreProjectDocuments(state.options)).toBe(false);
     expect(state.getIntent().pendingTabIds.has(tab.id)).toBe(true);
     expect(state.failures).toEqual([tab.path]);
+  });
+});
+
+describe("projectWindowContents", () => {
+  const tab = (id: string, dirty = false) => ({ id, path: `/work/${id}.md`, dirty }) as PersistedTab;
+  const session = (tabs: PersistedTab[], extra: Partial<ProjectSessionMetadata> = {}) =>
+    ({ id: "p", workspace: "/work", tabs, expandedPaths: [], ...extra }) as ProjectSessionMetadata;
+
+  it("opens the folders and files in order, the active file again last", () => {
+    expect(projectWindowContents(session([tab("a"), tab("b")], { activeTabId: "a", folders: ["/lib"] }))).toEqual({
+      workspace: "/work",
+      folders: ["/lib"],
+      files: ["/work/a.md", "/work/b.md", "/work/a.md"],
+    });
+    expect(projectWindowContents(session([], { workspace: "" }))).toEqual({
+      workspace: undefined,
+      folders: [],
+      files: [],
+    });
+  });
+
+  it("opens a saved workspace by its file", () => {
+    expect(projectWindowContents(session([], { workspaceFile: "/work/team.pdw", folders: ["/lib"] }))).toMatchObject({
+      workspace: "/work/team.pdw",
+      folders: [],
+    });
+  });
+
+  it("keeps a project with unsaved changes", () => {
+    expect(projectWindowContents(session([tab("a"), tab("b", true)]))).toBeUndefined();
   });
 });

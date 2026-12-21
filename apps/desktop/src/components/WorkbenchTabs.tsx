@@ -1,13 +1,16 @@
 import { For, Show, createEffect, createMemo, createSignal } from "solid-js";
 import type { EditorTab } from "../types";
-import { Icon, LanguageIcon, languageIconForPath } from "./Icons";
+import { Icon, type IconName, LanguageIcon, languageIconForPath } from "./Icons";
 import { tabNavigationAction, tabRovingIndex } from "../lib/tab-navigation";
 import { revealSelectedTab, scrollTabs } from "../lib/tab-scroll";
+import { useTabDrag } from "../lib/tab-drag";
 import { t } from "../lib/i18n";
 
 export const WORKBENCH_EDITOR_PANEL_ID = "workbench-editor-panel";
 export const WORKBENCH_HISTORY_PANEL_ID = "workbench-history-panel";
 export const WORKBENCH_HISTORY_TAB_ID = "workbench-history-tab";
+export const WORKBENCH_RELEASE_NOTES_PANEL_ID = "workbench-release-notes-panel";
+export const WORKBENCH_RELEASE_NOTES_TAB_ID = "workbench-release-notes-tab";
 
 export const workbenchTabId = (tabId: string) => `workbench-tab-${encodeURIComponent(tabId)}`;
 
@@ -16,17 +19,22 @@ export type WorkbenchTabsProps = {
   activeTabId?: string;
   historyTabOpen: boolean;
   historySelected: boolean;
+  releaseNotesTabOpen: boolean;
+  releaseNotesSelected: boolean;
   onSelectTab: (tabId: string) => void;
   onSelectHistory: () => void;
+  onSelectReleaseNotes: () => void;
   onCloseTab: (tabId: string) => void | Promise<unknown>;
   onCloseHistory: () => void | Promise<unknown>;
-  onDragStart?: (tabId: string) => void;
-  onDragEnd?: () => void;
-  onDrop?: (tabId: string) => void;
+  onCloseReleaseNotes: () => void;
+  onReorder?: (sourceId: string, targetId: string) => void;
   onContextMenu?: (tabId: string, event: MouseEvent, tabButton: HTMLButtonElement) => void;
 };
 
-type TabKey = `file:${string}` | "history";
+type TabKey = `file:${string}` | "history" | "release-notes";
+
+const isTabKey = (key: string | undefined): key is TabKey =>
+  key === "history" || key === "release-notes" || Boolean(key?.startsWith("file:"));
 
 export function WorkbenchTabs(props: WorkbenchTabsProps) {
   let tablistElement: HTMLDivElement | undefined;
@@ -35,12 +43,19 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
   const tabKeys = () => {
     const keys: TabKey[] = props.tabs.map<TabKey>((tab) => `file:${tab.id}`);
     if (props.historyTabOpen) keys.push("history");
+    if (props.releaseNotesTabOpen) keys.push("release-notes");
     return keys;
   };
 
   const selectedTabKey = createMemo((): TabKey | undefined => {
     if (props.historyTabOpen && props.historySelected) return "history";
-    if (props.activeTabId && !props.historySelected && props.tabs.some((tab) => tab.id === props.activeTabId)) {
+    if (props.releaseNotesTabOpen && props.releaseNotesSelected) return "release-notes";
+    if (
+      props.activeTabId &&
+      !props.historySelected &&
+      !props.releaseNotesSelected &&
+      props.tabs.some((tab) => tab.id === props.activeTabId)
+    ) {
       return `file:${props.activeTabId}`;
     }
     return undefined;
@@ -65,18 +80,19 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
     if (!(target instanceof HTMLElement)) return;
     const tab = target.closest<HTMLElement>("[data-tab-key]");
     const key = tab?.dataset.tabKey;
-    if (key === "history" || key?.startsWith("file:")) setFocusedTabKey(key as TabKey);
+    if (isTabKey(key)) setFocusedTabKey(key);
   };
 
   const moveFocus = (index: number) => {
     const button = tablistElement?.querySelectorAll<HTMLButtonElement>('button[role="tab"]')[index];
     if (!button) return;
     const key = button.dataset.tabKey;
-    if (key === "history" || key?.startsWith("file:")) setFocusedTabKey(key as TabKey);
+    if (isTabKey(key)) setFocusedTabKey(key);
     button.focus({ preventScroll: true });
     const fileId = button.dataset.fileTabId;
     if (fileId) props.onSelectTab(fileId);
     else if (key === "history") props.onSelectHistory();
+    else if (key === "release-notes") props.onSelectReleaseNotes();
   };
 
   const handleTabKeyDown = (event: KeyboardEvent) => {
@@ -123,7 +139,7 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
     const selected = Array.from(buttons).find((button) => button.getAttribute("aria-selected") === "true");
     const target = selected ?? buttons[Math.min(originalIndex, buttons.length - 1)];
     const targetKey = target.dataset.tabKey;
-    if (targetKey === "history" || targetKey?.startsWith("file:")) setFocusedTabKey(targetKey as TabKey);
+    if (isTabKey(targetKey)) setFocusedTabKey(targetKey);
     target.focus({ preventScroll: true });
   };
 
@@ -133,16 +149,71 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
     void restoreFocusAfterClose(key, Math.max(0, index), () => props.onCloseTab(tabId));
   };
 
-  const closeHistory = () => {
-    const key: TabKey = "history";
+  const closeFixedTab = (key: "history" | "release-notes") => {
     const index = tabKeys().indexOf(key);
-    void restoreFocusAfterClose(key, Math.max(0, index), () => props.onCloseHistory());
+    const close = key === "history" ? props.onCloseHistory : props.onCloseReleaseNotes;
+    void restoreFocusAfterClose(key, Math.max(0, index), () => close());
   };
+
+  /** The Git History and Release Notes tabs, which sit after the file tabs. */
+  const FixedTab = (tab: {
+    tabKey: "history" | "release-notes";
+    id: string;
+    panelId: string;
+    icon: IconName;
+    label: string;
+    closeLabel: string;
+    selected: boolean;
+    onSelect: () => void;
+  }) => (
+    <div
+      classList={{ tab: true, "tab-active": tab.selected }}
+      role="presentation"
+      data-tab-key={tab.tabKey}
+      onMouseDown={(event) => {
+        if (event.button === 1) {
+          event.preventDefault();
+          closeFixedTab(tab.tabKey);
+        }
+      }}
+    >
+      <button
+        class="tab-main"
+        type="button"
+        role="tab"
+        id={tab.id}
+        data-tab-key={tab.tabKey}
+        aria-selected={tab.selected}
+        aria-controls={tab.panelId}
+        tabIndex={tabRovingIndex(tabKeys().indexOf(tab.tabKey), rovingTabIndex())}
+        onKeyDown={handleTabKeyDown}
+        onClick={() => tab.onSelect()}
+      >
+        <span class="tab-file-icon">
+          <Icon name={tab.icon} size={14} />
+        </span>
+        <span>{tab.label}</span>
+      </button>
+      <button
+        class="tab-close"
+        type="button"
+        tabIndex={tab.selected ? 0 : -1}
+        onClick={() => closeFixedTab(tab.tabKey)}
+        aria-label={tab.closeLabel}
+      >
+        <Icon name="close" size={13} />
+      </button>
+    </div>
+  );
 
   return (
     <div
       ref={(element) => {
         tablistElement = element;
+        useTabDrag(element, {
+          canReorder: () => Boolean(props.onReorder),
+          onReorder: (sourceId, targetId) => props.onReorder?.(sourceId, targetId),
+        });
       }}
       class="tabbar-tabs"
       role="tablist"
@@ -155,7 +226,7 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
       <For each={props.tabs}>
         {(tab) => {
           const key: TabKey = `file:${tab.id}`;
-          const selected = () => props.activeTabId === tab.id && !props.historySelected;
+          const selected = () => props.activeTabId === tab.id && !props.historySelected && !props.releaseNotesSelected;
           const index = () => tabKeys().indexOf(key);
           let tabButton: HTMLButtonElement | undefined;
 
@@ -164,11 +235,7 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
               classList={{ tab: true, "tab-active": selected(), "tab-pinned": tab.pinned === true }}
               role="presentation"
               data-tab-key={key}
-              draggable="true"
-              onDragStart={() => props.onDragStart?.(tab.id)}
-              onDragEnd={() => props.onDragEnd?.()}
-              onDragOver={(event) => event.preventDefault()}
-              onDrop={() => props.onDrop?.(tab.id)}
+              data-drag-id={tab.id}
               onMouseDown={(event) => {
                 if (event.button === 1) {
                   event.preventDefault();
@@ -212,6 +279,7 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
               <button
                 class="tab-close"
                 type="button"
+                data-no-drag
                 tabIndex={selected() ? 0 : -1}
                 onClick={() => closeTab(tab.id)}
                 aria-label={t("Close {name}", { name: tab.name })}
@@ -223,46 +291,30 @@ export function WorkbenchTabs(props: WorkbenchTabsProps) {
         }}
       </For>
       <Show when={props.historyTabOpen}>
-        <div
-          classList={{ tab: true, "tab-active": props.historySelected }}
-          role="presentation"
-          data-tab-key="history"
-          onMouseDown={(event) => {
-            if (event.button === 1) {
-              event.preventDefault();
-              closeHistory();
-            }
-          }}
-        >
-          <button
-            class="tab-main"
-            type="button"
-            role="tab"
-            id={WORKBENCH_HISTORY_TAB_ID}
-            data-tab-key="history"
-            aria-selected={props.historySelected}
-            aria-controls={WORKBENCH_HISTORY_PANEL_ID}
-            tabIndex={tabRovingIndex(tabKeys().indexOf("history"), rovingTabIndex())}
-            onKeyDown={handleTabKeyDown}
-            onClick={() => props.onSelectHistory()}
-          >
-            <span class="tab-file-icon">
-              <Icon name="git" size={14} />
-            </span>
-            <span>{t("Git History")}</span>
-          </button>
-          <button
-            class="tab-close"
-            type="button"
-            tabIndex={props.historySelected ? 0 : -1}
-            onClick={closeHistory}
-            aria-label={t("Close Git History")}
-          >
-            <Icon name="close" size={13} />
-          </button>
-        </div>
+        <FixedTab
+          tabKey="history"
+          id={WORKBENCH_HISTORY_TAB_ID}
+          panelId={WORKBENCH_HISTORY_PANEL_ID}
+          icon="git"
+          label={t("Git History")}
+          closeLabel={t("Close Git History")}
+          selected={props.historySelected}
+          onSelect={() => props.onSelectHistory()}
+        />
       </Show>
-      <Show when={!props.tabs.length && !props.historyTabOpen}>
+      <Show when={props.releaseNotesTabOpen}>
+        <FixedTab
+          tabKey="release-notes"
+          id={WORKBENCH_RELEASE_NOTES_TAB_ID}
+          panelId={WORKBENCH_RELEASE_NOTES_PANEL_ID}
+          icon="file"
+          label={t("Release Notes")}
+          closeLabel={t("Close Release Notes")}
+          selected={props.releaseNotesSelected}
+          onSelect={() => props.onSelectReleaseNotes()}
+        />
+      </Show>
+      <Show when={!props.tabs.length && !props.historyTabOpen && !props.releaseNotesTabOpen}>
         <div class="empty-tab-label" role="presentation">
           {t("No file open")}
         </div>

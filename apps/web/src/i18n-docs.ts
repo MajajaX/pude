@@ -142,6 +142,7 @@ const en: DocsDict = {
             head: ["Platform", "Installer"],
             rows: [
               ["Windows 11 x64", "`pude-windows-x64-setup.exe` (unsigned)"],
+              ["Windows 11 x64, portable", "`pude-windows-x64-portable.zip`: unzip anywhere and run `pude.exe`"],
               ["macOS 14+ Apple Silicon", "`pude-macos-arm64.dmg` (signed and notarized)"],
               ["Linux", "Planned"],
             ],
@@ -156,13 +157,13 @@ const en: DocsDict = {
           { t: "h3", text: "Verify a download" },
           {
             t: "p",
-            text: "Each release ships `SHA256SUMS.txt`, covering both installers, the update packages with their signatures, `latest.json` and the license files. Compare the checksum before you install:",
+            text: "Each release ships `SHA256SUMS.txt`, covering both installers, the Windows portable zip, the update packages with their signatures, `latest.json` and the license files. Compare the checksum before you install:",
           },
           { t: "code", lang: "bash", code: checksumCommands },
           { t: "h3", text: "Updates" },
           {
             t: "p",
-            text: "pude looks for a newer version on GitHub Releases about five seconds after startup, and again when you click `Check for updates` in `Help › About pude`. Turn the startup check off with `Check for updates on startup` in Settings. When a release is available, `Update [version]` appears beside the branch name at the lower left. Click it to download; the button shows `Downloading…`, then `Restart and update`. About keeps the same controls and release notes, and shows errors with a retry action. pude never downloads or installs an update by itself. The download is verified against its signature, and pude asks about unsaved changes before it restarts. You can also close pude, download the newer installer and run it.",
+            text: "pude looks for a newer version on GitHub Releases about five seconds after startup, once a day while it stays open, and when you click `Check for updates` in `Help › About pude`. Turn the automatic checks off with `Check for updates automatically` in Settings. When a release is available, `Update [version]` appears beside the branch name at the lower left. Click it to download; the button shows `Downloading…`, then `Restart and update`. About keeps the same controls and release notes, and shows errors with a retry action. pude never downloads or installs an update by itself. The download is verified against its signature, and pude asks about unsaved changes before it restarts. You can also close pude, download the newer installer and run it. The portable version cannot replace itself: its `Update [version]` button opens the release page to download the new zip. `Help › Release Notes` opens a tab with the changes in every version, in English or Traditional Chinese to match the interface, and the first start after an update opens it by itself.",
           },
           {
             t: "note",
@@ -184,10 +185,10 @@ const en: DocsDict = {
           {
             t: "list",
             items: [
-              "Each project tab keeps its own files, unsaved edits, undo history, search, Git view and terminals while it is in the background. Right-click blank space and choose `Refresh` to update listings, open files and Git without interrupting those projects or terminals. Drag project tabs to reorder them; they reopen in that order.",
-              "When tabs extend past the edge, use the mouse wheel over the project or file tab bar to scroll sideways. Selecting a tab brings its close button into view too.",
+              "Each project tab keeps its own files, unsaved edits, undo history, search, Git view and terminals while it is in the background. Right-click blank space and choose `Refresh` to update listings, open files and Git without interrupting those projects or terminals. Drag project tabs to reorder them; they reopen in that order. Drag a project tab down out of the row to move it, with its open files, to a new window; save its changes first.",
+              "When tabs extend past the edge, use the mouse wheel over the project or file tab bar to scroll sideways, or drag the row with the right mouse button. Drag a tab with the left mouse button to move it; Escape cancels. Selecting a tab brings its close button into view too.",
               "`+` in the header adds an empty project tab. `File › New window` opens a separate window with its own projects.",
-              "On Windows, right-click a folder and choose `Open with pude`.",
+              "On Windows, right-click a folder or a Markdown file and choose `Open with pude`. On macOS, choose pude in Finder's `Open With` menu for a Markdown file. A file opens as a tab in the last focused window; `pude path/to/file` does the same from the command line.",
               "Right-click pude in the macOS Dock, or on the Windows taskbar or Start, for `New Window` and your recent folders and workspaces. A recent item opens as a new project tab in the pude window you used last, or switches to the tab that already shows it; only with no window open does it open a new one.",
             ],
           },
@@ -239,7 +240,7 @@ const en: DocsDict = {
           {
             t: "list",
             items: [
-              "File tabs support drag to reorder and middle-click close. Right-click a tab for `Pin`, `Save As…`, `Close others`, `Close to right`, `Close saved`, `Close all`, `Copy Path`, `Copy Relative Path` and `Reveal in Finder`. Closing a group of tabs keeps pinned tabs open. `⌘⇧T` (`Ctrl+Shift+T`) or the arrow at the end of the tab bar reopens closed tabs, most recent first; the last ten are remembered while pude runs.",
+              "File tabs support drag to reorder with the left mouse button and middle-click close. Right-click a tab for `Pin`, `Save As…`, `Close others`, `Close to right`, `Close saved`, `Close all`, `Copy Path`, `Copy Relative Path` and `Reveal in Finder`. Closing a group of tabs keeps pinned tabs open. `⌘⇧T` (`Ctrl+Shift+T`) or the arrow at the end of the tab bar reopens closed tabs, most recent first; the last ten are remembered while pude runs.",
               "Find and replace with match case (`Aa`), regex (`.*`) and whole-word options; hover any find bar button to see what it does. The find bar shows which match is selected and how many there are (counting stops at 1,000 and is off in large-file mode). Enter finds the next match, Shift+Enter the previous one; in the replace field Enter replaces the next match and `⌘Enter` replaces all. Opening Find with a short selection searches for it.",
               "`⌘G` jumps to a line; type `line:column`, such as `12:5`, to land on a column. Clicking `Ln, Col` in the status bar does the same. The status bar also shows how many characters are selected, and `Spaces` or `Tab Size` for the indentation in use.",
               "Multiple cursors, undo and redo, and indentation come from CodeMirror 6. The editor highlights the current line, matching brackets and other copies of the selected text, closes brackets and quotes as you type, re-indents closing brackets, and folds blocks from the gutter. `⌘D` (`Ctrl+D`) adds the next match to the selection, `⌘⇧L` selects every match, and Alt-drag makes a column selection. Large-file mode leaves out folding and auto-closing.",
@@ -324,14 +325,14 @@ const en: DocsDict = {
           {
             t: "list",
             items: [
-              "Right-click a folder in Explorer and choose `Open in Integrated Terminal` to create a new tab in that directory. For a file, it starts in the file’s parent directory. Existing terminal tabs keep their current directories.",
+              "Right-click a folder in Explorer and choose `Open in Integrated Terminal` to create a new tab in that directory. For a file, it starts in the file’s parent directory. Existing terminal tabs keep their current directories. `Open in System Terminal` opens the same folder in Terminal on macOS or the default terminal app on Windows.",
               "Tabs stay on one line, shortening long names (hover for the full path), and show the native shell executable and starting directory names, and Starting, Ready, Exited or Failed status. The browser labels the shell Demo. Double-click a tab to rename it for this session. Exited or failed sessions offer restart. Settings saves terminal font size locally (8–32 px, default 13).",
               "Right-click for Copy, Paste, Select all or Clear terminal; Escape dismisses the menu. Copy/paste use Cmd+C/V on macOS and Ctrl+Shift+C/V elsewhere; Ctrl+C interrupts. Clipboard access may be unavailable or denied. Cmd+F on macOS or Ctrl+Shift+F elsewhere opens terminal search; Enter and Shift+Enter find next and previous, Escape closes it. The browser uses a demo terminal.",
               "Every project has its own terminals. Hiding the panel or switching to another project keeps them running; closing a terminal tab, the project or the window stops that terminal's process tree.",
               "Drag the top edge of the terminal panel to resize it, or focus the edge and press the Up/Down arrow keys. The height is saved and used for every project; the editor always keeps at least 120 px.",
               "Windows starts PowerShell 7 (`pwsh.exe`) when it is on `PATH`, otherwise Windows PowerShell, like Windows Terminal. macOS and Linux start `SHELL` as a login shell, falling back to `/bin/sh`, so the terminal sees the same `PATH` as your usual terminal app.",
               "`Ctrl+C` interrupts the running program, such as a dev server, and returns you to the same prompt, as in your operating system's terminal. If a shell ends, the tab shows its exit status and a `Restart terminal` button; pude does not start a new shell by itself.",
-              "A Python virtual environment in `.venv`, `venv` or `env` is not activated automatically, because a cloned repository could otherwise put its own executables first on `PATH`. The terminal prints `Python environment found: <name> (not activated)` and a hint. Run `Terminal: Trust Python Environment` from the command palette to activate it for the project's folder from then on (the terminal you are viewing restarts; other open terminals pick it up when they restart); `Terminal: Stop Trusting Python Environment` reverts it. The choice is remembered per folder on this machine and covers the project's main folder, not terminals opened in a subfolder or an added workspace folder.",
+              "A Python virtual environment in `.venv`, `venv` or `env`, in the terminal's folder or a parent folder in the project, is activated in both the integrated and the system terminal. The integrated terminal prints `Python environment active: <name>`. With zsh, bash and fish, the environment's activate script runs after your own startup files, so the prompt shows it and its `python` stays first on `PATH`. On macOS, the first time `Open in System Terminal` activates an environment, allow pude to control Terminal. Turn `Activate Python virtual environments` off in Settings to start terminals without it.",
               "Scrollback keeps 5,000 lines. ANSI colors, the alternate screen, mouse tracking, CJK text and IME input work as expected.",
             ],
           },
@@ -378,6 +379,10 @@ const en: DocsDict = {
                 "Adds a final newline when you save the file shown in the editor. Off by default.",
               ],
               [
+                "Activate Python virtual environments",
+                "Activates a `.venv`, `venv` or `env` in new integrated and system terminals. On by default.",
+              ],
+              [
                 "Hide dot files",
                 "Hides names starting with `.` in the Explorer, but never a folder you opened. Off by default.",
               ],
@@ -386,7 +391,10 @@ const en: DocsDict = {
                 "Groups Git-ignored root items; also in the Explorer footer as `Group ignored`. On by default; remembered locally. Independent of project search’s include-ignored filter.",
               ],
               ["Watcher excluded paths", "Paths the file watcher ignores, such as build output."],
-              ["Check for updates on startup", "Looks for a newer release shortly after startup. On by default."],
+              [
+                "Check for updates automatically",
+                "Looks for a newer release shortly after startup and once a day while pude stays open. On by default.",
+              ],
             ],
           },
           {
@@ -622,6 +630,7 @@ const zhHant: DocsDict = {
             head: ["平台", "安裝檔"],
             rows: [
               ["Windows 11 x64", "`pude-windows-x64-setup.exe`（未簽署）"],
+              ["Windows 11 x64 免安裝版", "`pude-windows-x64-portable.zip`：解壓縮到任何位置後執行 `pude.exe`"],
               ["macOS 14+ Apple Silicon", "`pude-macos-arm64.dmg`（已簽署並公證）"],
               ["Linux", "規劃中"],
             ],
@@ -635,13 +644,13 @@ const zhHant: DocsDict = {
           { t: "h3", text: "驗證下載檔" },
           {
             t: "p",
-            text: "每個版本都附有 `SHA256SUMS.txt`，涵蓋兩個安裝檔、更新套件與其簽章、`latest.json` 以及授權文件。安裝前請先比對雜湊值：",
+            text: "每個版本都附有 `SHA256SUMS.txt`，涵蓋兩個安裝檔、Windows 免安裝版 zip、更新套件與其簽章、`latest.json` 以及授權文件。安裝前請先比對雜湊值：",
           },
           { t: "code", lang: "bash", code: checksumCommands },
           { t: "h3", text: "更新" },
           {
             t: "p",
-            text: "pude 會在啟動後約五秒，以及你在 `Help › About pude` 按下 `Check for updates` 時，到 GitHub Releases 查詢新版本。可在設定中關閉 `Check for updates on startup`。有新版本時，視窗左下角分支名稱右邊會出現 `Update [版本]` 按鈕。點擊即可下載，按鈕會依序顯示 `Downloading…` 與 `Restart and update`；About 仍保留更新控制與版本說明，失敗時會顯示錯誤與重試操作。pude 不會自行下載或安裝更新。下載的更新會先驗證簽章，重新啟動前也會詢問如何處理未儲存的變更。你也可以關閉 pude，下載較新的安裝檔並執行。",
+            text: "pude 會在啟動後約五秒、持續開著時每天一次，以及你在 `Help › About pude` 按下 `Check for updates` 時，到 GitHub Releases 查詢新版本。可在設定中關閉 `Check for updates automatically`。有新版本時，視窗左下角分支名稱右邊會出現 `Update [版本]` 按鈕。點擊即可下載，按鈕會依序顯示 `Downloading…` 與 `Restart and update`；About 仍保留更新控制與版本說明，失敗時會顯示錯誤與重試操作。pude 不會自行下載或安裝更新。下載的更新會先驗證簽章，重新啟動前也會詢問如何處理未儲存的變更。你也可以關閉 pude，下載較新的安裝檔並執行。免安裝版無法自行更新，它的 `Update [版本]` 按鈕會開啟版本頁面，讓你下載新的 zip。`Help › Release Notes` 會開啟一個分頁，依介面語言以英文或繁體中文列出每個版本的更新內容；更新後第一次啟動時也會自動開啟。",
           },
           { t: "note", text: "發布的版本一律為穩定版。0.1.1 之前的版本沒有內建更新，需要手動安裝一次新版本。" },
         ],
@@ -660,10 +669,10 @@ const zhHant: DocsDict = {
           {
             t: "list",
             items: [
-              "每個專案分頁在背景時都保留自己的檔案、未儲存的修改、復原紀錄、搜尋、Git 檢視與終端機。在空白處按右鍵選擇 `重新整理`，可更新目錄清單、已開啟的檔案與 Git，且不會中斷專案或終端機。專案分頁可以拖曳排序，下次會依相同順序開啟。",
-              "分頁太多時，把游標移到專案或檔案分頁列上，滾動滑鼠滾輪即可左右捲動。切換分頁時，分頁和關閉按鈕會一起捲入畫面。",
+              "每個專案分頁在背景時都保留自己的檔案、未儲存的修改、復原紀錄、搜尋、Git 檢視與終端機。在空白處按右鍵選擇 `重新整理`，可更新目錄清單、已開啟的檔案與 Git，且不會中斷專案或終端機。專案分頁可以拖曳排序，下次會依相同順序開啟。把專案分頁往下拖出分頁列，就會連同已開啟的檔案移到新視窗；有未儲存的變更時要先儲存。",
+              "分頁太多時，把游標移到專案或檔案分頁列上，滾動滑鼠滾輪或按住右鍵拖曳即可左右捲動。按住左鍵拖曳分頁可以調整順序，按 Escape 取消。切換分頁時，分頁和關閉按鈕會一起捲入畫面。",
               "標題列的 `+` 會新增空白專案分頁；`File › New window` 會開啟另一個擁有自己專案的視窗。",
-              "在 Windows 上，可以對資料夾按右鍵選擇 `Open with pude`。",
+              "在 Windows 上，可以對資料夾或 Markdown 檔案按右鍵選擇 `Open with pude`；在 macOS 上，可以在 Finder 對 Markdown 檔案的 `打開檔案的應用程式` 選單中選擇 pude。檔案會在最後使用的視窗中以分頁開啟；在命令列執行 `pude path/to/file` 也一樣。",
               "在 macOS 的 Dock，或 Windows 的工作列與開始功能表對 pude 按右鍵，可選 `New Window` 以及最近的資料夾和工作區。選擇最近項目會在你最後使用的 pude 視窗開成新的專案分頁，若已經開著則切換到該分頁；只有沒有任何視窗時才會開新視窗。",
             ],
           },
@@ -715,7 +724,7 @@ const zhHant: DocsDict = {
           {
             t: "list",
             items: [
-              "檔案分頁支援拖曳排序與中鍵關閉。在分頁上按右鍵可使用 `Pin`、`Save As…`、`Close others`、`Close to right`、`Close saved`、`Close all`、`Copy Path`、`Copy Relative Path` 與 `Reveal in Finder`。一次關閉多個分頁時會保留已釘選的分頁。`⌘⇧T`（`Ctrl+Shift+T`）或分頁列最右側的箭頭可依最近順序重新開啟關閉的分頁，pude 執行期間會記住最近十個。",
+              "檔案分頁支援按住左鍵拖曳排序與中鍵關閉。在分頁上按右鍵可使用 `Pin`、`Save As…`、`Close others`、`Close to right`、`Close saved`、`Close all`、`Copy Path`、`Copy Relative Path` 與 `Reveal in Finder`。一次關閉多個分頁時會保留已釘選的分頁。`⌘⇧T`（`Ctrl+Shift+T`）或分頁列最右側的箭頭可依最近順序重新開啟關閉的分頁，pude 執行期間會記住最近十個。",
               "尋找與取代支援區分大小寫（`Aa`）、正規表示式（`.*`）與全字比對；將滑鼠移到尋找列的按鈕上即可看到說明。尋找列會顯示目前是第幾個符合項目與總數（最多計算 1,000 個，大型檔案模式不計算）。Enter 尋找下一個，Shift+Enter 尋找上一個；在取代欄按 Enter 取代下一個，`⌘Enter` 全部取代。選取一小段文字後開啟尋找，會直接搜尋它。",
               "`⌘G` 跳至指定行；輸入 `行:欄`（例如 `12:5`）可直接跳到該欄。點狀態列的 `Ln, Col` 也能開啟。狀態列也會顯示已選取的字元數，並依目前的縮排方式顯示 `Spaces` 或 `Tab Size`。",
               "多游標、復原與重做、縮排由 CodeMirror 6 提供。編輯器會標示目前所在行、對應的括號以及與選取內容相同的文字，輸入時自動補上右括號與引號，輸入右括號時自動調整縮排，並可從行號欄摺疊區塊。`⌘D`（`Ctrl+D`）將下一個相符項目加入選取，`⌘⇧L` 選取所有相符項目，按住 Alt 拖曳可進行欄選取。大型檔案模式不提供摺疊與自動補括號。",
@@ -800,14 +809,14 @@ const zhHant: DocsDict = {
           {
             t: "list",
             items: [
-              "在檔案總管對資料夾按右鍵，選擇 `Open in Integrated Terminal`，會在該目錄建立新的終端機分頁；對檔案使用時則開在檔案所在的資料夾。既有終端機分頁的目錄不會改變。",
+              "在檔案總管對資料夾按右鍵，選擇 `Open in Integrated Terminal`，會在該目錄建立新的終端機分頁；對檔案使用時則開在檔案所在的資料夾。既有終端機分頁的目錄不會改變。選擇 `Open in System Terminal` 則會在 macOS 的「終端機」或 Windows 預設的終端機程式中開啟同一個資料夾。",
               "分頁固定單行，過長的名稱會縮短（將游標移上可查看完整路徑），並顯示原生 shell 執行檔與起始目錄的名稱，以及啟動中、就緒、已結束或失敗狀態。瀏覽器的 shell 標示為「示範」。按兩下分頁可在本次工作階段重新命名；結束或失敗時可重新啟動。設定會在本機儲存終端機字型大小（8–32 px，預設 13）。",
               "按右鍵可複製、貼上、全選或清除終端機；按 Escape 可關閉選單。macOS 使用 Cmd+C/V，其他平台使用 Ctrl+Shift+C/V；Ctrl+C 仍用於中斷。剪貼簿可能無法使用或存取遭拒。macOS 按 Cmd+F、其他平台按 Ctrl+Shift+F 開啟終端機搜尋；Enter 與 Shift+Enter 找下一個與上一個結果，Escape 關閉。瀏覽器使用示範終端機。",
               "每個專案都有自己的終端機。隱藏面板或切換到其他專案時仍會繼續執行；關閉終端機分頁、關閉專案或關閉視窗，才會停止該終端機的程序樹。",
               "拖曳終端機面板的上緣即可調整高度，也可以聚焦上緣後按上／下方向鍵調整。高度會被記住並套用到所有專案，編輯器至少保留 120 px。",
               "Windows 優先啟動 PowerShell 7（`pwsh.exe`，需在 `PATH` 中），否則使用 Windows PowerShell，與 Windows Terminal 一致；macOS 與 Linux 以登入 shell 啟動 `SHELL`，未設定時改用 `/bin/sh`，因此終端機看到的 `PATH` 與你平常用的終端機相同。",
               "按 `Ctrl+C` 會中斷正在執行的程式（例如 dev server），並回到同一個提示字元，行為與作業系統的終端機相同。若 shell 結束，分頁會顯示結束狀態與 `Restart terminal` 按鈕，pude 不會自行啟動新的 shell。",
-              "`.venv`、`venv` 或 `env` 中的 Python 虛擬環境不會自動啟用，因為複製來的程式庫可能把自己的執行檔放到 `PATH` 最前面。終端機會顯示 `Python environment found: <name> (not activated)` 與提示。從命令面板執行 `Terminal: Trust Python Environment`，之後該專案資料夾就會啟用它（目前看到的終端機會重新啟動，其他已開啟的終端機會在重新啟動時套用）；`Terminal: Stop Trusting Python Environment` 可還原。這項選擇會依資料夾記在這台電腦上，只涵蓋專案的主資料夾，不含在子資料夾或新增的工作區資料夾中開啟的終端機。",
+              "終端機所在的資料夾，或專案內的上層資料夾，若有 `.venv`、`venv` 或 `env` Python 虛擬環境，整合式終端機與系統終端機都會自動啟用它。整合式終端機會顯示 `Python environment active: <name>`。使用 zsh、bash 與 fish 時，會在你自己的啟動檔之後執行虛擬環境的 activate 腳本，所以提示字元會顯示虛擬環境，`python` 也會保持在 `PATH` 最前面。在 macOS 上，第一次用 `Open in System Terminal` 啟用虛擬環境時，需要允許 pude 控制「終端機」。在設定中關閉 `Activate Python virtual environments`，終端機就不會啟用虛擬環境。",
               "scrollback 保留 5,000 行，支援 ANSI 色彩、alternate screen、滑鼠追蹤、中日韓文字與輸入法。",
             ],
           },
@@ -841,13 +850,20 @@ const zhHant: DocsDict = {
               ["Close brackets and quotes automatically", "輸入時自動補上 `)`、`]`、`}` 或引號，預設開啟。"],
               ["Trim trailing whitespace on save", "儲存編輯器中顯示的檔案時，移除每行結尾的空格與 Tab，預設關閉。"],
               ["End files with a newline on save", "儲存編輯器中顯示的檔案時，在結尾補上換行，預設關閉。"],
+              [
+                "Activate Python virtual environments",
+                "在新開的整合式終端機與系統終端機中啟用 `.venv`、`venv` 或 `env`，預設開啟。",
+              ],
               ["Hide dot files", "在檔案總管中隱藏以 `.` 開頭的名稱，但不會隱藏你開啟的資料夾本身，預設關閉。"],
               [
                 "Group Git ignored files",
                 "將根目錄的 Git 忽略項目分組，檔案總管底部的 `Group ignored` 也能切換；預設開啟，選擇會儲存在本機，與專案搜尋的納入忽略檔案選項各自獨立。",
               ],
               ["Watcher excluded paths", "檔案監看要忽略的路徑，例如建置輸出。"],
-              ["Check for updates on startup", "啟動後不久檢查是否有新版本，預設開啟。"],
+              [
+                "Check for updates automatically",
+                "啟動後不久，以及 pude 持續開著時每天一次，檢查是否有新版本。預設開啟。",
+              ],
             ],
           },
           {

@@ -172,6 +172,17 @@ describe("Markdown preview", () => {
     expect(parsed.blocks.map((block) => (block.kind === "list" ? block.start : undefined))).toEqual([1, 2, 7]);
   });
 
+  it("joins a wrapped line to the list item it continues", () => {
+    const parsed = parseMarkdown(
+      "- Updated `url` to 2.5.9 for\n  RUSTSEC-0592.\n  - nested item\n    continued\n\nAfter the list.",
+    );
+    const list = parsed.blocks[0];
+    if (list?.kind !== "list") throw new Error("Expected a list");
+    expect(list.items.map((item) => item.text)).toEqual(["Updated `url` to 2.5.9 for RUSTSEC-0592."]);
+    expect(list.items[0].sublists[0].items[0].text).toBe("nested item continued");
+    expect(parsed.blocks[1]).toMatchObject({ kind: "paragraph", text: "After the list." });
+  });
+
   it("splits a nested list that switches between bullets and numbers", () => {
     const list = parseMarkdown("- parent\n  - bullet\n  1. number\n- next").blocks[0];
     if (list?.kind !== "list") throw new Error("Expected a list");

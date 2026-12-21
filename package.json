@@ -1,6 +1,6 @@
 {
   "name": "pude",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "private": true,
   "author": "MajajaX",
   "license": "MIT",
@@ -51,6 +51,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@playwright/test": "1.65.2",
-    "wrangler": "4.170.0"
+    "wrangler": "4.176.0"
   }
 }

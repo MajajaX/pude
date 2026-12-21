@@ -22,6 +22,9 @@ const isWithin = (parent, candidate) => {
 if (isWithin(bundleRoot, outputRoot) || isWithin(outputRoot, bundleRoot)) {
   throw new Error("output directory and Cargo target directory must be separate trees");
 }
+// The portable build is the same pude.exe with the terminal helper beside it, zipped by the
+// release workflow from this folder.
+const PORTABLE_DIRECTORY = "portable/pude";
 const bundleFiles = {
   windows: [
     { directory: /(?:^|\/)release\/bundle\/nsis\//, extension: ".exe", outputName: "pude-windows-x64-setup.exe" },
@@ -29,6 +32,12 @@ const bundleFiles = {
       directory: /(?:^|\/)release\/bundle\/nsis\//,
       extension: ".exe.sig",
       outputName: "pude-windows-x64-setup.exe.sig",
+    },
+    { directory: /^(?:[^/]+\/)?release\/pude\.exe$/, extension: ".exe", outputName: `${PORTABLE_DIRECTORY}/pude.exe` },
+    {
+      directory: /^(?:[^/]+\/)?release\/pude-terminal-bootstrap\.exe$/,
+      extension: ".exe",
+      outputName: `${PORTABLE_DIRECTORY}/pude-terminal-bootstrap.exe`,
     },
   ],
   macos: [
@@ -76,12 +85,15 @@ bundleFiles.forEach(({ outputName }, index) => {
   }
 });
 
+const legalFiles = ["LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.md"];
 await mkdir(outputRoot, { recursive: true });
+if (platform === "windows") await mkdir(join(outputRoot, PORTABLE_DIRECTORY), { recursive: true });
 for (const [index, { outputName }] of bundleFiles.entries()) {
   await copyFile(matches[index][0], join(outputRoot, outputName));
 }
-for (const legalFile of ["LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.md"]) {
+for (const legalFile of legalFiles) {
   await copyFile(resolve(root, legalFile), join(outputRoot, legalFile));
+  if (platform === "windows") await copyFile(resolve(root, legalFile), join(outputRoot, PORTABLE_DIRECTORY, legalFile));
 }
 console.log(
   `Collected ${bundleFiles.map(({ outputName }) => outputName).join(", ")}, LICENSE, THIRD_PARTY_NOTICES.md, and THIRD_PARTY_LICENSES.md into ${outputRoot}.`,

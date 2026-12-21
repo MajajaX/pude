@@ -169,12 +169,16 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npm run tauri:build -- --bundles nsis --config src-tauri/tauri.release.conf.json
       - run: node scripts/collect-release-bundle.mjs windows dist/release-windows --bundle-root apps/desktop/src-tauri/target
+      - name: Zip the portable build
+        shell: pwsh
+        run: Compress-Archive -Path dist/release-windows/portable/pude -DestinationPath dist/release-windows/pude-windows-x64-portable.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-windows
           path: |
             dist/release-windows/pude-windows-x64-setup.exe
             dist/release-windows/pude-windows-x64-setup.exe.sig
+            dist/release-windows/pude-windows-x64-portable.zip
           if-no-files-found: error
 
   publish:
@@ -222,7 +226,7 @@ jobs:
         run: |
           cd release
           node ../scripts/write-checksums.mjs create SHA256SUMS.txt \
-            pude-windows-x64-setup.exe pude-windows-x64-setup.exe.sig \
+            pude-windows-x64-setup.exe pude-windows-x64-setup.exe.sig pude-windows-x64-portable.zip \
             pude-macos-arm64.dmg pude-macos-arm64.app.tar.gz pude-macos-arm64.app.tar.gz.sig \
             latest.json LICENSE THIRD_PARTY_NOTICES.md THIRD_PARTY_LICENSES.md
 

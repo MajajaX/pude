@@ -24,6 +24,8 @@ import {
   WORKBENCH_EDITOR_PANEL_ID,
   WORKBENCH_HISTORY_PANEL_ID,
   WORKBENCH_HISTORY_TAB_ID,
+  WORKBENCH_RELEASE_NOTES_PANEL_ID,
+  WORKBENCH_RELEASE_NOTES_TAB_ID,
 } from "./components/WorkbenchTabs";
 import {
   ActivityBar,
@@ -59,9 +61,9 @@ import {
 } from "./lib/workspace-folders";
 import { WindowControls } from "./components/WindowControls";
 import { version as appVersion } from "../package.json";
-import { checkForUpdates, updateStatus } from "./lib/app-update";
+import { checkForUpdates, isUpdateCheckDue, UPDATE_CHECK_POLL_MS, updateStatus } from "./lib/app-update";
 import { defaultSettings, SETTINGS_STORAGE_KEY } from "./lib/settings";
-import { getStartupFolder, setRecentItems } from "./lib/bridge";
+import { getStartupPaths, setRecentItems, type LaunchTarget } from "./lib/bridge";
 import {
   cancelWorkspaceOperations,
   releaseNativeIdleMemory,
@@ -84,6 +86,7 @@ import {
   cancelDirectoryListing,
   openFolder,
   openFileDialog,
+  openInSystemTerminal as openFolderInSystemTerminal,
   openNewWindow,
   pathExists,
   performGitAction,
@@ -262,9 +265,9 @@ import type {
 } from "./types";
 import type { PluginInstallPlan } from "./lib/bridge";
 import type { LspEvent } from "./lib/bridge";
-import { applyLanguage, t, translateMessage } from "./lib/i18n";
+import { applyLanguage, locale, t, translateMessage, type Locale } from "./lib/i18n";
 
-type ViewMode = "editor" | "diff" | "history";
+type ViewMode = "editor" | "diff" | "history" | "release-notes";
 type FileContextMenu = { entry: DirectoryEntry; x: number; y: number };
 type ExplorerClipboard = { path: string; name: string; root: string };
 type InputDialogState = {
@@ -470,7 +473,10 @@ export default function App() {
   const [viewMode, setViewMode] = createSignal<ViewMode>("editor");
   const [historyTabOpen, setHistoryTabOpen] = createSignal(false);
   const [diffReturnToHistory, setDiffReturnToHistory] = createSignal(false);
+  const [releaseNotesTabOpen, setReleaseNotesTabOpen] = createSignal(false);
+  const [releaseNotes, setReleaseNotes] = createSignal<{ language: Locale; markdown: string }>();
   const historyViewActive = () => viewMode() === "history" || (viewMode() === "diff" && diffReturnToHistory());
+  const releaseNotesViewActive = () => viewMode() === "release-notes";
   const [git, setGit] = createSignal<GitStatusResult>(emptyGit);
   const [gitBranches, setGitBranches] = createSignal<GitBranch[]>([]);
   const [gitStashes, setGitStashes] = createSignal<GitStash[]>([]);
@@ -650,7 +656,6 @@ export default function App() {
   const [envTableEnabled, setEnvTableEnabled] = createSignal(true);
   const [gitIgnoredExpanded, setGitIgnoredExpanded] = createSignal(false);
   const [gitIgnoredPaths, setGitIgnoredPaths] = createSignal<ReadonlySet<string>>(new Set());
-  const [draggedTabId, setDraggedTabId] = createSignal<string>();
   const [inputDialog, setInputDialog] = createSignal<InputDialogState>();
   const [confirmationDialog, setConfirmationDialog] = createSignal<ConfirmationDialogState>();
   const [windowMaximized, setWindowMaximized] = createSignal(false);
@@ -1105,6 +1110,7 @@ export default function App() {
     activeTabId: activeTabId(),
     viewMode: viewMode(),
     historyTabOpen: historyTabOpen(),
+    releaseNotesTabOpen: releaseNotesTabOpen(),
     diffReturnToHistory: diffReturnToHistory(),
     diff: diff(),
     git: git(),
@@ -1373,6 +1379,22 @@ export default function App() {
     event.preventDefault();
     updateSidebarWidth(settings().sidebarWidth + (event.key === "ArrowRight" ? 16 : -16));
   };
+
+  const showReleaseNotesAfterUpdate = () =>
+    void import("./lib/release-notes").then(({ updatedSinceLastRun }) => {
+      if (!disposed && updatedSinceLastRun(appVersion, RECENT_PROJECTS_STORAGE_KEY)) void openReleaseNotesTab();
+    });
+
+  // While the app stays open, look for a new version once a day.
+  onMount(() => {
+    if (!isTauri || !import.meta.env.PROD) return;
+    const timer = window.setInterval(() => {
+      const { phase } = updateStatus();
+      if (settings().checkForUpdates && (phase === "idle" || phase === "up-to-date") && isUpdateCheckDue())
+        void checkForUpdatesAfterStartup();
+    }, UPDATE_CHECK_POLL_MS);
+    onCleanup(() => window.clearInterval(timer));
+  });
 
   const checkForUpdatesAfterStartup = async () => {
     await checkForUpdates();
@@ -2106,12 +2128,12 @@ export default function App() {
     // The folder probe, plugin recovery, file-event listener and
     // session resolution are independent of each other; start them together
     // so plugin recovery and listener setup do not block session restore.
-    const launchFolderPromise = getStartupFolder().then(
-      (folder) => {
+    const launchTargetsPromise = getStartupPaths().then(
+      (targets) => {
         markStartupEvent("startup-folder");
-        return folder;
+        return targets;
       },
-      () => null,
+      () => [] as LaunchTarget[],
     );
     const pluginRecoveryPromise = (async () => {
       if (!isTauri) return;
@@ -2164,8 +2186,8 @@ export default function App() {
         };
       },
     );
-    const [launchFolder, startupSessionResolved, workspaceRuntime] = await Promise.all([
-      launchFolderPromise,
+    const [launchTargets, startupSessionResolved, workspaceRuntime] = await Promise.all([
+      launchTargetsPromise,
       startupSessionPromise,
       loadProjectRuntime(),
     ]);
@@ -2200,7 +2222,7 @@ export default function App() {
     let restored =
       !sessionStartupUnavailable &&
       !startupSession.pendingReleaseLease &&
-      !launchFolder &&
+      !launchTargets.some((target) => target.kind !== "file") &&
       restoreGeneration === workspaceGeneration
         ? (checkpoint?.session ?? startupSession.legacy)
         : null;
@@ -2601,8 +2623,11 @@ export default function App() {
         if (!disposed) void checkForUpdatesAfterStartup();
       }, 5000);
     }
+    if (isTauri) showReleaseNotesAfterUpdate();
     markStartupEvent("hydrated");
-    if (launchFolder) void openLaunchPath(launchFolder);
+    void (async () => {
+      for (const target of launchTargets) await openLaunchPath(target);
+    })();
     fileEventHandler = (event) => {
       // SB-04: events are directed to their owner window. Never adopt a
       // foreign watcher session; mismatched events are dropped. Events that
@@ -2906,6 +2931,7 @@ export default function App() {
       setActiveTab(project.activeTabId);
       setViewMode(project.viewMode);
       setHistoryTabOpen(project.historyTabOpen);
+      setReleaseNotesTabOpen(project.releaseNotesTabOpen);
       setDiffReturnToHistory(project.diffReturnToHistory);
       setDiff(project.diff);
       setGit(project.git);
@@ -3209,6 +3235,23 @@ export default function App() {
     }
   };
 
+  /** A project tab dragged down out of the row moves to a window of its own, with its open files. */
+  const moveProjectToNewWindow = async (id: string, origin: { x: number; y: number }) => {
+    const target = currentProjects().find((project) => project.id === id);
+    if (!isTauri || !target || projects().length < 2 || !canSwitchProject() || projectCloseId()) return;
+    const contents = projectRuntime!.projectWindowContents(projectSession(target));
+    if (!contents) return notify(t("Save changes before moving this project to a new window."));
+    setConfirmedOperationInProgress(true);
+    try {
+      await openNewWindow({ ...contents, position: origin });
+      await removeProject(id);
+    } catch (error) {
+      notify(errorMessage(error, "Unable to open a new window."), "error");
+    } finally {
+      setConfirmedOperationInProgress(false);
+    }
+  };
+
   const activeProjectIsBlank = () => Boolean(activeProjectId()) && !workspace() && !tabs().length;
 
   const addProjectTab = async () => {
@@ -3237,8 +3280,12 @@ export default function App() {
     }
   };
 
-  const openLaunchPath = (path: string) =>
-    isWorkspaceFilePath(path) ? openWorkspaceFile(path) : openWorkspacePath(path);
+  const openLaunchPath = (target: LaunchTarget) => {
+    if (target.kind === "workspace") return openWorkspaceFile(target.path);
+    if (target.kind === "file") return openFilePath(target.path);
+    if (target.kind === "workspaceFolder") return setWorkspaceFolders([...workspaceFolders(), target.path]);
+    return openWorkspacePath(target.path);
+  };
 
   /** Show these folders in the active project tab, listing folders that are new to the Explorer. */
   const setWorkspaceFolders = (folders: string[]) => {
@@ -3286,6 +3333,7 @@ export default function App() {
         diff: undefined,
         diffReturnToHistory: false,
         historyTabOpen: false,
+        releaseNotesTabOpen: false,
         viewMode: "editor",
       });
     } finally {
@@ -3413,24 +3461,32 @@ export default function App() {
     }
   };
 
-  const openFileAction = async () => {
+  /** Opens a file as a tab of the active project, whether or not it is inside the project. */
+  const openFilePath = async (path: string) => {
     await loadProjectRuntime();
     if (confirmedOperationInProgress() || appQuitPrepared()) return;
-    const generation = workspaceGeneration;
-    const selected = await openFileDialog();
-    if (!selected || generation !== workspaceGeneration || confirmedOperationInProgress() || appQuitPrepared()) return;
-    if (isImagePath(selected)) {
-      openImageFile(selected);
+    if (isImagePath(path)) {
+      openImageFile(path);
       return;
     }
+    const generation = workspaceGeneration;
     try {
-      const file = await readFileForEditor(selected);
+      const file = await readFileForEditor(path);
       if (generation !== workspaceGeneration || confirmedOperationInProgress() || appQuitPrepared()) return;
       openReadFile(file);
     } catch (error) {
       if (!disposed && generation === workspaceGeneration)
         notify(errorMessage(error, "This file cannot be displayed as text."), "error");
     }
+  };
+
+  const openFileAction = async () => {
+    await loadProjectRuntime();
+    if (confirmedOperationInProgress() || appQuitPrepared()) return;
+    const generation = workspaceGeneration;
+    const selected = await openFileDialog();
+    if (!selected || generation !== workspaceGeneration || confirmedOperationInProgress() || appQuitPrepared()) return;
+    await openFilePath(selected);
   };
 
   const refreshGit = (showToast = true, path = workspace()): Promise<void> => {
@@ -3723,6 +3779,20 @@ export default function App() {
       notify(t("Opened {name} in File Explorer", { name: entry.name }));
     } catch (error) {
       notify(errorMessage(error, "Unable to open File Explorer."), "error");
+    }
+  };
+
+  const openInSystemTerminal = async (entry: DirectoryEntry) => {
+    closeFileMenu();
+    if (!isTauri) {
+      notify(t("Open in System Terminal is available in the desktop build."));
+      return;
+    }
+    try {
+      const folder = folderContaining(entry.path, workspaceFolders(), PATH_OPTIONS) ?? workspace();
+      await openFolderInSystemTerminal(entry.path, folder, settings().activatePythonEnvironments);
+    } catch (error) {
+      notify(errorMessage(error, "Unable to open the system terminal."), "error");
     }
   };
 
@@ -4384,8 +4454,8 @@ export default function App() {
     // The Dock menu and the taskbar Jump List open recent items in the last focused window.
     void import("@tauri-apps/api/event")
       .then(({ listen }) =>
-        listen<{ windowLabel: string; path: string }>("open-recent-path", ({ payload }) => {
-          if (payload.windowLabel === sessionWindowId) void openLaunchPath(payload.path);
+        listen<LaunchTarget & { windowLabel: string }>("open-recent-path", ({ payload }) => {
+          if (payload.windowLabel === sessionWindowId) void openLaunchPath(payload);
         }),
       )
       .then((stop) => {
@@ -4479,6 +4549,41 @@ export default function App() {
     setDiff(undefined);
     setDiffReturnToHistory(false);
     setViewMode("history");
+  };
+
+  /** Loads the release notes in the interface language unless they are loaded already. */
+  const loadReleaseNotesInLanguage = async () => {
+    const language = locale();
+    if (releaseNotes()?.language === language) return true;
+    try {
+      const { loadReleaseNotes } = await import("./lib/release-notes");
+      const markdown = await loadReleaseNotes(appVersion, language, t("Release Notes"));
+      if (language === locale()) setReleaseNotes({ language, markdown });
+      return true;
+    } catch (error) {
+      notify(errorMessage(error, "Unable to show the release notes."), "error");
+      return false;
+    }
+  };
+
+  createEffect(
+    on(locale, () => {
+      if (releaseNotesTabOpen()) void loadReleaseNotesInLanguage();
+    }),
+  );
+
+  const openReleaseNotesTab = async () => {
+    if (!(await loadReleaseNotesInLanguage())) return;
+    diffRequestVersion += 1;
+    setDiff(undefined);
+    setDiffReturnToHistory(false);
+    setReleaseNotesTabOpen(true);
+    setViewMode("release-notes");
+  };
+
+  const closeReleaseNotesTab = () => {
+    setReleaseNotesTabOpen(false);
+    if (releaseNotesViewActive()) setViewMode("editor");
   };
 
   const closeHistoryTab = () => {
@@ -5668,12 +5773,6 @@ export default function App() {
     });
   };
 
-  const changePythonEnvironmentTrust = (trusted: boolean) => {
-    void import("./lib/python-environment-trust").then((trust) =>
-      trust.changePythonEnvironmentTrust(workspace(), trusted, notify),
-    );
-  };
-
   const runPaletteCommand = (command: CommandPaletteItem) => {
     setCommandPaletteOpen(false);
     if (command.source === "plugin" && command.pluginId && command.commandId) {
@@ -5715,12 +5814,6 @@ export default function App() {
         break;
       case "pude.builtin.toggleTerminal":
         toggleTerminal();
-        break;
-      case "pude.builtin.trustPythonEnvironment":
-        changePythonEnvironmentTrust(true);
-        break;
-      case "pude.builtin.stopTrustingPythonEnvironment":
-        changePythonEnvironmentTrust(false);
         break;
       case "pude.builtin.managePlugins":
         setPluginsOpen(true);
@@ -6821,9 +6914,8 @@ export default function App() {
     if (action === "reveal") void openInFileExplorer(entry);
   };
 
-  const reorderTab = (targetId: string) => {
-    const sourceId = draggedTabId();
-    if (!sourceId || sourceId === targetId) return;
+  const reorderTab = (sourceId: string, targetId: string) => {
+    if (sourceId === targetId) return;
     const items = [...tabs()];
     const sourceIndex = items.findIndex((tab) => tab.id === sourceId);
     const targetIndex = items.findIndex((tab) => tab.id === targetId);
@@ -6832,7 +6924,6 @@ export default function App() {
     items.splice(targetIndex, 0, moved);
     setTabs(items);
     markSessionDirty();
-    setDraggedTabId(undefined);
   };
 
   const toggleTabPinned = (id: string) => {
@@ -6868,7 +6959,7 @@ export default function App() {
     setTopbarMenu(undefined);
     action();
   };
-  const statusTab = () => (historyViewActive() ? undefined : activeTab());
+  const statusTab = () => (historyViewActive() || releaseNotesViewActive() ? undefined : activeTab());
   const windowControls = () => (
     <WindowControls
       maximized={windowMaximized()}
@@ -7051,6 +7142,11 @@ export default function App() {
             onToggle={() => setTopbarMenu((current) => (current === "help" ? undefined : "help"))}
           >
             <TopbarMenuItem
+              icon="file"
+              label={t("Release Notes")}
+              onSelect={() => selectTopbarAction(() => void openReleaseNotesTab())}
+            />
+            <TopbarMenuItem
               icon="external"
               label={
                 ["available", "downloading", "ready"].includes(updateStatus().phase)
@@ -7072,6 +7168,7 @@ export default function App() {
             setProjects((items) => reorderProjects(items, source, target));
             markSessionDirty();
           }}
+          onDetach={(id, origin) => void moveProjectToNewWindow(id, origin)}
         />
         <button
           type="button"
@@ -7337,6 +7434,10 @@ export default function App() {
               activeTabId={activeTabId()}
               historyTabOpen={historyTabOpen()}
               historySelected={historyViewActive()}
+              releaseNotesTabOpen={releaseNotesTabOpen()}
+              releaseNotesSelected={releaseNotesViewActive()}
+              onSelectReleaseNotes={() => void openReleaseNotesTab()}
+              onCloseReleaseNotes={closeReleaseNotesTab}
               onSelectTab={(id) => {
                 if (historyViewActive()) {
                   diffRequestVersion += 1;
@@ -7355,9 +7456,7 @@ export default function App() {
               }}
               onCloseTab={closeTab}
               onCloseHistory={closeHistoryTab}
-              onDragStart={setDraggedTabId}
-              onDragEnd={() => setDraggedTabId(undefined)}
-              onDrop={reorderTab}
+              onReorder={reorderTab}
               onContextMenu={(id, event, button) => {
                 contextMenuFocusTarget = button;
                 setTabMenu({ id, x: event.clientX, y: event.clientY });
@@ -7448,11 +7547,12 @@ export default function App() {
                 onGitignoreOutcome={(outcome) => void showGitignoreOutcome(outcome)}
                 onCopy={(kind) => void copyEntryText(menu().entry, kind)}
                 onOpenTerminal={() => openInIntegratedTerminal(menu().entry)}
+                onOpenSystemTerminal={() => void openInSystemTerminal(menu().entry)}
                 onReveal={() => void openInFileExplorer(menu().entry)}
               />
             )}
           </Show>
-          <Show when={searchOpen() && !historyViewActive()}>
+          <Show when={searchOpen() && !historyViewActive() && !releaseNotesViewActive()}>
             <div class="findbar">
               <div class="findbar-input-wrap">
                 <Icon name="search" size={14} />
@@ -7584,7 +7684,7 @@ export default function App() {
               id={WORKBENCH_EDITOR_PANEL_ID}
               aria-labelledby={activeTabId() ? workbenchTabId(activeTabId()!) : undefined}
               aria-label={!activeTabId() ? t("Editor") : undefined}
-              hidden={viewMode() === "history"}
+              hidden={viewMode() === "history" || releaseNotesViewActive()}
             >
               <Show when={activeTab()?.language !== "Image" ? activeTab() : undefined}>
                 {(tab) => (
@@ -7709,6 +7809,23 @@ export default function App() {
                 </button>
               </Show>
             </div>
+            <Show when={releaseNotesTabOpen() && releaseNotes()}>
+              {(notes) => (
+                <div
+                  role="tabpanel"
+                  id={WORKBENCH_RELEASE_NOTES_PANEL_ID}
+                  aria-labelledby={WORKBENCH_RELEASE_NOTES_TAB_ID}
+                  classList={{ "editor-slot": true, "editor-slot-hidden": !releaseNotesViewActive() }}
+                >
+                  <LazyMarkdownPreview
+                    documentKey={`release-notes:${notes().language}`}
+                    revision={0}
+                    length={notes().markdown.length}
+                    readRange={(from, to) => notes().markdown.slice(from, to)}
+                  />
+                </div>
+              )}
+            </Show>
             <Show when={historyTabOpen()}>
               <div
                 role="tabpanel"
@@ -7751,6 +7868,7 @@ export default function App() {
                     workspace={terminalWorkspace()}
                     height={settings().terminalHeight}
                     fontSize={settings().terminalFontSize}
+                    activatePythonEnvironment={settings().activatePythonEnvironments}
                     visible={selected() && terminalOpen()}
                     onSettingsChange={updateSettings}
                     onHide={hideTerminal}

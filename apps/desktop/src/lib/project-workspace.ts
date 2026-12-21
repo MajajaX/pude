@@ -8,6 +8,7 @@ import type {
   ReadFileResult,
 } from "../types";
 import type { PersistedTab, RecoverySnapshot } from "./session-storage-schema";
+import type { WindowContents } from "./bridge";
 import { restorePersistedTab, type RestoreTabReadFailure } from "./session-restore-documents";
 import { markRestoreTabStarted, shouldMergeRestoredTab } from "./restore-state";
 import { limitIo } from "./io-limiter";
@@ -38,8 +39,9 @@ export type ProjectWorkspaceState = {
   root: DirectoryEntry;
   tabIds: string[];
   activeTabId?: string;
-  viewMode: "editor" | "diff" | "history";
+  viewMode: "editor" | "diff" | "history" | "release-notes";
   historyTabOpen: boolean;
+  releaseNotesTabOpen: boolean;
   diffReturnToHistory: boolean;
   diff?: DiffResult;
   git: GitStatusResult;
@@ -69,6 +71,7 @@ export function createProject(id: string, workspace: string, root: DirectoryEntr
     tabIds: [],
     viewMode: "editor",
     historyTabOpen: false,
+    releaseNotesTabOpen: false,
     diffReturnToHistory: false,
     git: {
       repositoryRoot: "",
@@ -122,6 +125,20 @@ export function projectHasDirtyTabs(
     project.tabIds.some((id) => getTab(id)?.dirty) ||
     pendingRestoreTabs(project, pathKey).some((tab) => tab.dirty && !getTab(tab.id))
   );
+}
+
+/**
+ * What a window opens to show this project: its workspace file or folders, then its files with
+ * the active one again last, so that it is selected. Nothing when an unsaved change would be lost.
+ */
+export function projectWindowContents(session: ProjectSessionMetadata): WindowContents | undefined {
+  if (session.tabs.some((tab) => tab.dirty)) return undefined;
+  const active = session.tabs.find((tab) => tab.id === session.activeTabId);
+  return {
+    workspace: session.workspaceFile ?? (session.workspace || undefined),
+    folders: session.workspaceFile ? [] : (session.folders ?? []),
+    files: [...session.tabs, ...(active ? [active] : [])].map((tab) => tab.path),
+  };
 }
 
 export function projectSession(
