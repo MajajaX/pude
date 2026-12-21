@@ -211,6 +211,11 @@ async function testCollector() {
   await mkdir(nsisDirectory, { recursive: true });
   await writeFile(join(nsisDirectory, "pude_1.0.0_x64-setup.exe"), "fake NSIS package");
   await writeFile(join(nsisDirectory, "pude_1.0.0_x64-setup.exe.sig"), "fake NSIS signature");
+  const profileDirectory = join(bundleRoot, "x86_64-pc-windows-msvc", "release");
+  await writeFile(join(profileDirectory, "pude.exe"), "fake portable executable");
+  await writeFile(join(profileDirectory, "pude-terminal-bootstrap.exe"), "fake terminal bootstrap");
+  await mkdir(join(profileDirectory, "deps"), { recursive: true });
+  await writeFile(join(profileDirectory, "deps", "pude.exe"), "intermediate build output");
 
   const collector = join(root, "scripts/collect-release-bundle.mjs");
   const safeResult = run(process.execPath, [collector, "windows", outputDirectory, "--bundle-root", bundleRoot]);
@@ -221,6 +226,11 @@ async function testCollector() {
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "THIRD_PARTY_LICENSES.md",
+    "portable/pude/pude.exe",
+    "portable/pude/pude-terminal-bootstrap.exe",
+    "portable/pude/LICENSE",
+    "portable/pude/THIRD_PARTY_NOTICES.md",
+    "portable/pude/THIRD_PARTY_LICENSES.md",
   ]) {
     assert.ok((await stat(join(outputDirectory, name))).size > 0, `collector did not output ${name}`);
   }
@@ -325,6 +335,7 @@ async function testUpdateManifest() {
 const releaseAssetNames = [
   "pude-windows-x64-setup.exe",
   "pude-windows-x64-setup.exe.sig",
+  "pude-windows-x64-portable.zip",
   "pude-macos-arm64.dmg",
   "pude-macos-arm64.app.tar.gz",
   "pude-macos-arm64.app.tar.gz.sig",

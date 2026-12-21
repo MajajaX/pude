@@ -260,7 +260,11 @@ const en = {
     title: "A lighter way to take a look.",
     sub: "Free and open source under the MIT License.",
     button: "Choose an installer",
-    buttons: { windows: "Download for Windows x64", macos: "Download for macOS Apple Silicon" },
+    buttons: {
+      windows: "Download for Windows x64",
+      windowsPortable: "Windows x64 portable (zip)",
+      macos: "Download for macOS Apple Silicon",
+    },
     selectInstaller: "Select an installer",
     auto: "Auto-detect",
     requirements: {
@@ -540,7 +544,11 @@ const zhHant: Dict = {
     title: "下次想看一眼，就打開 pude。",
     sub: "以 MIT 授權免費開源。",
     button: "選擇安裝檔",
-    buttons: { windows: "下載 Windows x64 版", macos: "下載 macOS Apple Silicon 版" },
+    buttons: {
+      windows: "下載 Windows x64 版",
+      windowsPortable: "Windows x64 免安裝版（zip）",
+      macos: "下載 macOS Apple Silicon 版",
+    },
     selectInstaller: "選擇安裝檔",
     auto: "自動推薦",
     requirements: {

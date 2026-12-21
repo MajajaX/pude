@@ -40,6 +40,8 @@ export function getSiteRelease(
 
 export const INSTALLERS = { windows: "pude-windows-x64-setup.exe", macos: "pude-macos-arm64.dmg" } as const;
 export type InstallerPlatform = keyof typeof INSTALLERS;
+/** Runs from any folder without installing; it cannot update itself. */
+export const WINDOWS_PORTABLE_ARCHIVE = "pude-windows-x64-portable.zip";
 
 /** Direct download link for one release asset, from a validated release page URL. */
 export function getAssetDownloadUrl(releaseUrl: string, fileName: string): string {

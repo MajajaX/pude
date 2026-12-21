@@ -4,11 +4,13 @@ import { fileURLToPath } from "node:url";
 
 // The startup bundle is the script index.html loads plus every file it imports statically. The
 // build merges them into one file, because each file is a separate request through the app's
-// asset handler. The size budget sits about 2% above the 249,808 bytes measured on 2026-11-13,
-// and the file budget allows one file more than the one measured. Language files and code
-// loaded on demand do not count. Raising a budget needs a pull request note on what was added
-// to startup and why it cannot load on demand.
-export const STARTUP_BUDGET_BYTES = 254_800;
+// asset handler. The size budget sat about 2% above the 249,808 bytes measured on 2026-11-13; on
+// 2026-12-14 it rose by 1 KB for the Release Notes tab, opening files at launch and the daily
+// update check, which the window sets up as it starts (tab dragging and the release notes
+// themselves load on demand). The file budget allows one file more than the one measured.
+// Language files and code loaded on demand do not count. Raising a budget needs a pull request
+// note on what was added to startup and why it cannot load on demand.
+export const STARTUP_BUDGET_BYTES = 255_800;
 export const STARTUP_FILES_BUDGET = 2;
 
 /** The script of `<script type="module" src="…">` in the built index.html. */

@@ -12,5 +12,27 @@
   <string>pude needs access to removable volumes to open, edit and run terminals in projects stored there.</string>
   <key>NSNetworkVolumesUsageDescription</key>
   <string>pude needs access to network volumes to open, edit and run terminals in projects stored there.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>pude asks Terminal to activate the project's Python environment when it opens a folder there.</string>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>Markdown document</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSHandlerRank</key>
+      <string>Alternate</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>net.daringfireball.markdown</string>
+      </array>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>md</string>
+        <string>markdown</string>
+      </array>
+    </dict>
+  </array>
 </dict>
 </plist>

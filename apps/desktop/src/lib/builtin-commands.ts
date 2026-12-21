@@ -237,18 +237,6 @@ export const BUILTIN_COMMANDS: CommandPaletteItem[] = [
     shortcut: "Ctrl+`",
   },
   {
-    id: "pude.builtin.trustPythonEnvironment",
-    title: translatable("Terminal: Trust Python Environment"),
-    source: "builtin",
-    detail: translatable("Let terminals in this folder activate its .venv, venv or env"),
-  },
-  {
-    id: "pude.builtin.stopTrustingPythonEnvironment",
-    title: translatable("Terminal: Stop Trusting Python Environment"),
-    source: "builtin",
-    detail: translatable("Stop terminals in this folder from activating its Python environment"),
-  },
-  {
     id: "pude.builtin.toggleWordWrap",
     title: translatable("View: Toggle Word Wrap"),
     source: "builtin",

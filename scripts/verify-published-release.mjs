@@ -211,7 +211,9 @@ for (const asset of assets) {
 }
 
 const requiredAssets = [
-  ...(platform !== "macos" ? ["pude-windows-x64-setup.exe", "pude-windows-x64-setup.exe.sig"] : []),
+  ...(platform !== "macos"
+    ? ["pude-windows-x64-setup.exe", "pude-windows-x64-setup.exe.sig", "pude-windows-x64-portable.zip"]
+    : []),
   ...(platform !== "windows"
     ? ["pude-macos-arm64.dmg", "pude-macos-arm64.app.tar.gz", "pude-macos-arm64.app.tar.gz.sig"]
     : []),

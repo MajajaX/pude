@@ -6,6 +6,43 @@ All notable changes to `pude` are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-21
+
+### Added
+
+- Windows portable build, `pude-windows-x64-portable.zip`: unzip it anywhere and run
+  `pude.exe`. It finds updates like the installed app and opens the release page to
+  download them.
+- **Help > Release Notes** opens a tab with the changes in every version, in English or
+  Traditional Chinese to match the interface. The first start after an update opens it
+  by itself.
+- **Open in System Terminal** in the Explorer context menu opens the folder, or the
+  file's folder, in Terminal on macOS or the default terminal app on Windows.
+- **Open with pude** for Markdown files: in the Windows Explorer context menu for `.md`
+  and `.markdown`, and in Finder's **Open With** menu on macOS. A file opened this way,
+  or with `pude path/to/file`, opens as a tab in the last focused window.
+- Drag a project tab down out of the tab row to move it to a window of its own, with
+  the files it had open. Save its changes first.
+
+### Changed
+
+- A Python virtual environment (`.venv`, `venv` or `env`) in the terminal's folder or a
+  parent folder in the project is activated automatically in the integrated and the
+  system terminal. zsh, bash and fish run its activate script after your startup
+  files, so the prompt shows it and it stays first on `PATH`. Turn **Activate Python
+  virtual environments** off in Settings to start terminals without it. **Terminal:
+  Trust Python Environment** and **Terminal: Stop Trusting Python Environment** are
+  removed.
+- Drag a project or file tab with the left mouse button to move it, and with the
+  right mouse button to scroll the tab row. Moving tabs now also works on Windows.
+- pude checks for updates once a day while it stays open, as well as shortly after
+  startup. The setting is now **Check for updates automatically**.
+
+### Fixed
+
+- Markdown preview joins a wrapped line to the list item it continues instead of
+  showing it as a separate paragraph.
+
 ## [0.1.11] - 2026-12-13
 
 ### Security

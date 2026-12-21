@@ -1,8 +1,9 @@
-import { For, Show, createEffect, createMemo, createSignal } from "solid-js";
+import { For, Show, createEffect, createMemo, onMount } from "solid-js";
 import { Icon } from "./Icons";
 import type { ProjectTab } from "../lib/project-tabs";
 import { tabNavigationAction } from "../lib/tab-navigation";
 import { revealSelectedTab, scrollTabs } from "../lib/tab-scroll";
+import { useTabDrag } from "../lib/tab-drag";
 import { t } from "../lib/i18n";
 
 export function ProjectTabs(props: {
@@ -13,13 +14,22 @@ export function ProjectTabs(props: {
   onClose: (id: string) => void | Promise<void>;
   onAdd: () => void;
   onReorder: (sourceId: string, targetId: string) => void;
+  /** Moves a project to its own window, with its top-left corner at `origin` on the screen. */
+  onDetach: (id: string, origin: { x: number; y: number }) => void;
 }) {
   let list!: HTMLDivElement;
-  const [draggedId, setDraggedId] = createSignal<string>();
   const projectIds = createMemo(() => props.projects.map((project) => project.id), undefined, {
     equals: (previous, next) => previous.length === next.length && previous.every((id, index) => id === next[index]),
   });
   const projectById = createMemo(() => new Map(props.projects.map((project) => [project.id, project])));
+  onMount(() =>
+    useTabDrag(list, {
+      canReorder: () => !props.busy,
+      onReorder: (sourceId, targetId) => props.onReorder(sourceId, targetId),
+      canDetach: () => props.projects.length > 1,
+      onDetach: (id, origin) => props.onDetach(id, origin),
+    }),
+  );
   createEffect(() => {
     const id = props.activeId;
     projectIds();
@@ -61,22 +71,7 @@ export function ProjectTabs(props: {
               <div
                 class="project-tab"
                 classList={{ "project-tab-active": props.activeId === project().id }}
-                draggable={!props.busy}
-                onDragStart={(event) => {
-                  setDraggedId(project().id);
-                  event.dataTransfer?.setData("application/x-pude-project", project().id);
-                  if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
-                }}
-                onDragEnd={() => setDraggedId(undefined)}
-                onDragOver={(event) => {
-                  if (draggedId() && !props.busy) event.preventDefault();
-                }}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  const source = draggedId();
-                  if (source && !props.busy) props.onReorder(source, project().id);
-                  setDraggedId(undefined);
-                }}
+                data-drag-id={project().id}
               >
                 <button
                   type="button"
@@ -104,6 +99,7 @@ export function ProjectTabs(props: {
                 <button
                   type="button"
                   class="project-tab-close"
+                  data-no-drag
                   aria-disabled={props.busy}
                   title={t("Close project")}
                   aria-label={t("Close {label}", { label: project().label })}

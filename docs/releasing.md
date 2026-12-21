@@ -40,7 +40,8 @@ then runs the publish job:
    `plugins.updater.pubkey` in `tauri.conf.json` (see [Update signatures](#update-signatures)).
    Nothing is uploaded if a signature does not verify.
 2. It writes `SHA256SUMS.txt`, covering every other release file: both installers,
-   the update package, both `.sig` files, `latest.json` and the three legal files.
+   the Windows portable zip, the update package, both `.sig` files, `latest.json` and
+   the three legal files.
 3. It creates the release as a **draft** with the changelog section as notes. A
    draft is not served at `releases/latest`, so installed copies cannot see it yet.
 4. It verifies the draft: the exact asset set, repository and tag, and that
@@ -72,9 +73,9 @@ failed job is rerun; they must not be uploaded as release assets.
 
 ## Updater signing key
 
-Installed copies of pude check `releases/latest/download/latest.json` on startup and
-install updates only when the package signature matches the public key in
-`tauri.conf.json` (`plugins.updater.pubkey`). The private key signs every release:
+Installed copies of pude check `releases/latest/download/latest.json` after startup
+and once a day, and install updates only when the package signature matches the public
+key in `tauri.conf.json` (`plugins.updater.pubkey`). The private key signs every release:
 
 - Locally it lives in `~/.config/pude/updater.key`, loaded through
   `~/.config/pude/release.env` (`TAURI_SIGNING_PRIVATE_KEY` and
@@ -112,8 +113,9 @@ node scripts/run-rust-tests.mjs
 `release:version:sync` updates every npm manifest, `package-lock.json`, `Cargo.toml`,
 `Cargo.lock` and `tauri.conf.json`. It never commits or tags.
 
-Move the `Unreleased` entries in [CHANGELOG.md](../CHANGELOG.md) under the new
-version. `THIRD_PARTY_NOTICES.md` and `THIRD_PARTY_LICENSES.md` must each contain
+Move the `Unreleased` entries in [CHANGELOG.md](../CHANGELOG.md) and
+[CHANGELOG.zh-Hant.md](../CHANGELOG.zh-Hant.md) under the new version. The English
+section becomes the GitHub release notes; the app shows the one matching its language. `THIRD_PARTY_NOTICES.md` and `THIRD_PARTY_LICENSES.md` must each contain
 exactly one `<!-- release-readiness: approved -->` line; review both after any
 dependency or asset change.
 
@@ -161,15 +163,19 @@ variables must be set as well.
 
 On a Windows machine with `TAURI_SIGNING_PRIVATE_KEY` and
 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` set, build the NSIS installer (which is also the
-update package) and collect it with its signature and the legal files:
+update package) and collect it with its signature and the legal files, then zip the
+portable build the collector staged in `dist/release-windows/portable/pude`:
 
 ```powershell
 npm run tauri:build -- --bundles nsis --config src-tauri/tauri.release.conf.json
 node scripts/collect-release-bundle.mjs windows dist/release-windows --bundle-root apps/desktop/src-tauri/target
+Compress-Archive -Path dist/release-windows/portable/pude -DestinationPath dist/release-windows/pude-windows-x64-portable.zip
 ```
 
 The Windows installer is not Authenticode-signed; only its update package carries the
-updater signature checked in the next step.
+updater signature checked in the next step. The Windows job also zips `pude.exe`,
+`pude-terminal-bootstrap.exe` and the three legal files from the same build into
+`pude-windows-x64-portable.zip`.
 
 ## 4. Publish
 
@@ -183,14 +189,14 @@ node scripts/write-update-manifest.mjs release-files v0.1.0 release-notes.md
 node scripts/verify-update-signatures.mjs release-files
 cd release-files
 node ../scripts/write-checksums.mjs create SHA256SUMS.txt \
-  pude-windows-x64-setup.exe pude-windows-x64-setup.exe.sig \
+  pude-windows-x64-setup.exe pude-windows-x64-setup.exe.sig pude-windows-x64-portable.zip \
   pude-macos-arm64.dmg pude-macos-arm64.app.tar.gz pude-macos-arm64.app.tar.gz.sig \
   latest.json LICENSE THIRD_PARTY_NOTICES.md THIRD_PARTY_LICENSES.md
 ```
 
-Create the release as a draft with these ten files (both installers,
-`pude-macos-arm64.app.tar.gz`, the two `.sig` files, `latest.json`, `SHA256SUMS.txt`
-and the three legal files), verify the draft, and only then publish it as the latest
+Create the release as a draft with these eleven files (both installers, the Windows
+portable zip, `pude-macos-arm64.app.tar.gz`, the two `.sig` files, `latest.json`,
+`SHA256SUMS.txt` and the three legal files), verify the draft, and only then publish it as the latest
 release (not a prerelease):
 
 ```bash

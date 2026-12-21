@@ -442,7 +442,7 @@ struct TerminalProcessTree {
 pub(crate) async fn terminal_start(
     workspace: String,
     working_directory: Option<String>,
-    activate_python_environment: Option<bool>,
+    activate_python_environment: bool,
     rows: u16,
     cols: u16,
     events: Channel<TerminalOutputEvent>,
@@ -463,7 +463,7 @@ pub(crate) async fn terminal_start(
             terminal_start_sync(
                 workspace,
                 working_directory,
-                activate_python_environment.unwrap_or(false),
+                activate_python_environment,
                 rows,
                 cols,
                 events,
@@ -529,10 +529,44 @@ fn terminal_start_sync(
     };
     // A login shell loads the user's profile and /etc/paths.d, which a GUI-launched app
     // (PATH=/usr/bin:/bin:/usr/sbin:/sbin) otherwise misses; Terminal.app does the same.
+    let python_environment = activate_python_environment
+        .then(|| {
+            python_environment::find_python_environment(
+                &working_directory,
+                &decode_wire_path(&workspace),
+            )
+        })
+        .flatten();
+    #[cfg(windows)]
+    if let Some(variables) = python_environment
+        .as_ref()
+        .and_then(python_environment::PythonEnvironment::variables)
+    {
+        for (name, value) in variables {
+            command.env(name, value);
+        }
+        command.env_remove("PYTHONHOME");
+    }
     #[cfg(unix)]
     let mut command = {
+        let integration_directory = app
+            .path()
+            .app_cache_dir()
+            .unwrap_or_else(|_| std::env::temp_dir())
+            .join("shell-integration");
+        let launch = python_environment::login_shell_launch(
+            &shell,
+            python_environment.as_ref(),
+            &integration_directory,
+        );
         let mut command = CommandBuilder::new(shell);
-        command.arg("-l");
+        command.args(launch.args);
+        for (name, value) in launch.env {
+            command.env(name, value);
+        }
+        if python_environment.is_some() {
+            command.env_remove("PYTHONHOME");
+        }
         if std::env::var_os("LANG").is_none() && std::env::var_os("LC_ALL").is_none() {
             command.env("LANG", "en_US.UTF-8");
         }
@@ -541,11 +575,9 @@ fn terminal_start_sync(
     command.cwd(&working_directory);
     command.env("TERM", "xterm-256color");
     command.env("COLORTERM", "truecolor");
-    let python_environment_notice = python_environment::configure_project_environment(
-        &mut command,
-        &working_directory,
-        activate_python_environment,
-    );
+    let python_environment_notice = python_environment
+        .as_ref()
+        .map(python_environment::active_notice);
     #[cfg(target_os = "linux")]
     super::process_group::LinuxTerminalSession::check_supported()
         .map_err(|error| format!("Unable to prepare terminal process cleanup. {error}"))?;
@@ -801,7 +833,7 @@ pub(crate) fn terminal_shell() -> String {
 /// PowerShell 7 when installed, otherwise the Windows PowerShell shipped with Windows,
 /// matching Windows Terminal's defaults.
 #[cfg(windows)]
-fn windows_shell() -> String {
+pub(crate) fn windows_shell() -> String {
     std::env::var_os("PATH")
         .into_iter()
         .flat_map(|path| std::env::split_paths(&path).collect::<Vec<_>>())

@@ -79,7 +79,7 @@ Not all of these packages reach the runtime bundle, but they take part in buildi
 | `vitest` | 5.1.2 | MIT | [repository](https://github.com/vitest-dev/vitest) | desktop test |
 | `@playwright/test` | 1.65.2 | Apache-2.0 | [repository](https://github.com/microsoft/playwright) | desktop end-to-end test |
 | `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | [repository](https://github.com/biomejs/biome) | lint and format |
-| `wrangler` | 4.170.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
+| `wrangler` | 4.176.0 | MIT OR Apache-2.0 | [repository](https://github.com/cloudflare/workers-sdk) | website deploy |
 
 ### npm review limits
 

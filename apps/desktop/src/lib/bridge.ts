@@ -38,8 +38,15 @@ type PluginRecoveryRuntime = typeof import("./plugin-recovery-runtime");
 let pluginRecoveryRuntimePromise: Promise<PluginRecoveryRuntime> | undefined;
 const getPluginRecoveryRuntime = () => (pluginRecoveryRuntimePromise ??= import("./plugin-recovery-runtime"));
 
-export async function getStartupFolder(): Promise<string | null> {
-  return isTauri ? invoke<string | null>("startup_folder") : null;
+/** A folder, `.pdw` workspace file or other file a window opens when it starts. */
+/** `workspaceFolder` adds a folder to the project opened just before it. */
+export type LaunchTarget = { path: string; kind: "folder" | "workspace" | "file" | "workspaceFolder" };
+
+/** What a new window opens: a folder or workspace file, the project's other folders, and files. */
+export type WindowContents = { workspace?: string; folders?: string[]; files?: string[] };
+
+export async function getStartupPaths(): Promise<LaunchTarget[]> {
+  return (isTauri && (await invoke<LaunchTarget[] | null>("startup_paths"))) || [];
 }
 const browserBranches: GitBranch[] = [
   { name: "main", current: true },
@@ -490,9 +497,12 @@ export async function createGitWorktree(
   });
 }
 
-export async function openNewWindow(workspace?: string): Promise<void> {
+/** Opens a window with `contents`, its top-left corner at `position` on the screen. */
+export async function openNewWindow(
+  contents: WindowContents & { position?: { x: number; y: number } } = {},
+): Promise<void> {
   if (isTauri) {
-    await invoke("open_new_window", { workspace: workspace ?? null });
+    await invoke("open_new_window", contents);
     return;
   }
   window.open(window.location.href, "_blank", "noopener,noreferrer");
@@ -626,8 +636,8 @@ export async function startTerminal(
   rows: number,
   cols: number,
   onOutput: (payload: TerminalOutputPayload) => void,
-  workingDirectory?: string,
-  activatePythonEnvironment = false,
+  workingDirectory: string | undefined,
+  activatePythonEnvironment: boolean,
 ): Promise<string> {
   if (isTauri) {
     const channel = new Channel<TerminalOutputPayload>();
@@ -882,10 +892,25 @@ export async function revealInFileManager(path: string): Promise<void> {
   if (isTauri) await invoke("reveal_in_file_manager", { path });
 }
 
+/** Opens `path` (a folder, or a file's folder) in the system terminal with its Python environment active. */
+export async function openInSystemTerminal(
+  path: string,
+  workspace: string,
+  activatePythonEnvironment: boolean,
+): Promise<void> {
+  if (isTauri) await invoke("open_in_system_terminal", { path, workspace, activatePythonEnvironment });
+}
+
 export type AvailableUpdate = {
   version: string;
   notes?: string | null;
+  /** The portable build downloads new versions from the release page. */
+  manual?: boolean;
 };
+
+export async function openReleasePage(version: string): Promise<void> {
+  if (isTauri) await invoke("open_release_page", { version });
+}
 
 export async function checkForUpdate(): Promise<AvailableUpdate | null> {
   if (!isTauri) throw new Error("Updates can only be checked from the desktop app.");

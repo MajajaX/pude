@@ -27,8 +27,6 @@ import {
 import { registerActivePluginTerminal } from "../lib/plugin-terminal";
 import { bindTerminalToPty, DEFAULT_TERMINAL_OPTIONS, TERMINAL_FONT_FAMILY } from "../lib/terminal-vt";
 import { t } from "../lib/i18n";
-import { runtimePathOptions, samePath } from "../lib/path-identity";
-import { isPythonEnvironmentTrusted, onPythonEnvironmentTrustChange } from "../lib/python-environment-trust";
 
 type TerminalTab = { id: number; label: string; directory?: string };
 export type TerminalOpenRequest = { id: number; directory: string };
@@ -41,6 +39,8 @@ export function TerminalPane(props: {
   workspace: string;
   height: number;
   fontSize: number;
+  /** Applies to terminals started from now on. */
+  activatePythonEnvironment: boolean;
   visible: boolean;
   openRequest?: TerminalOpenRequest;
   onSettingsChange: (changes: { terminalHeight: number }) => void;
@@ -255,6 +255,7 @@ export function TerminalPane(props: {
             <TerminalSession
               workspace={props.workspace}
               workingDirectory={tab.directory}
+              activatePythonEnvironment={props.activatePythonEnvironment}
               visible={visible()}
               fontSize={props.fontSize}
             />
@@ -265,7 +266,13 @@ export function TerminalPane(props: {
   );
 }
 
-function TerminalSession(props: { workspace: string; workingDirectory?: string; visible: boolean; fontSize: number }) {
+function TerminalSession(props: {
+  workspace: string;
+  workingDirectory?: string;
+  activatePythonEnvironment: boolean;
+  visible: boolean;
+  fontSize: number;
+}) {
   const sessionWorkspace = createMemo(() => props.workspace);
   const [status, setStatus] = createSignal<"Starting" | "Ready" | "Exited" | "Failed">("Starting");
   const [searchOpen, setSearchOpen] = createSignal(false);
@@ -303,7 +310,6 @@ function TerminalSession(props: { workspace: string; workingDirectory?: string; 
     (callback) => requestAnimationFrame(callback),
     (handle) => cancelAnimationFrame(handle),
   );
-  const startFolder = () => props.workingDirectory ?? props.workspace;
   const lifecycle = new TerminalLifecycle({
     // Every start creates a fresh per-session output channel via
     // `startTerminal`, so a restart automatically rebinds the stream.
@@ -314,7 +320,7 @@ function TerminalSession(props: { workspace: string; workingDirectory?: string; 
         terminal?.cols ?? 80,
         handleOutputPayload,
         props.workingDirectory,
-        isPythonEnvironmentTrusted(startFolder()),
+        props.activatePythonEnvironment,
       ),
     stop: killTerminal,
   });
@@ -604,12 +610,6 @@ function TerminalSession(props: { workspace: string; workingDirectory?: string; 
           appendStatus(errorMessage(error, "Unable to restart terminal."));
       });
   };
-
-  onCleanup(
-    onPythonEnvironmentTrustChange((folder) => {
-      if (isTauri && props.visible && samePath(folder, startFolder(), runtimePathOptions())) restartSession();
-    }),
-  );
 
   onMount(() => {
     void (async () => {

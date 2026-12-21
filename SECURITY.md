@@ -92,13 +92,12 @@ hooks, and commands entered there can read or modify data outside the open works
 The terminal is a command console rather than a security boundary or a secret manager;
 do not paste passwords, tokens, private keys, or recovery material into it.
 
-A project's Python virtual environment (`.venv`, `venv` or `env`) is not activated
-automatically, because a cloned repository could otherwise put its own executables
-first on `PATH`. The terminal reports that it found one and activates it only after
-you run **Terminal: Trust Python Environment** for that project folder. The choice is
-remembered per folder on this machine and **Terminal: Stop Trusting Python
-Environment** reverts it. Shell startup files and commands you type still run
-unrestricted, so this limits only what pude does for you.
+A Python virtual environment (`.venv`, `venv` or `env`) in the terminal's folder or a
+parent folder in the project is activated automatically, in the integrated and the
+system terminal: pude sources its activate script and puts its executables first on
+`PATH`. A repository you open can therefore run its own activate script and shadow
+commands such as `git` or `python` in those terminals. Turn **Activate Python virtual
+environments** off in Settings before opening projects you do not trust.
 
 ### File access
 

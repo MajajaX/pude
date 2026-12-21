@@ -138,7 +138,7 @@ folder (`~/Library/Logs/com.pude.editor.dev` on macOS) and the single-instance l
 development build and the installed app run side by side and neither hands its launch
 over to the other. Settings made in one are not visible in the other. A release build
 under the development identifier still checks for updates like any release build, so it
-may offer the published version; turn **Check for updates on startup** off in its
+may offer the published version; turn **Check for updates automatically** off in its
 settings to avoid that.
 
 To measure startup, build a release app under the development identifier and launch it
@@ -183,7 +183,10 @@ Follow the surrounding code rather than introducing a new framework or abstracti
 
 Every feature or user-visible behavior change must update its documentation in the
 same pull request. Start with [the product specification](docs/product-spec.md) and
-[CHANGELOG.md](CHANGELOG.md), then update the README and the English and Traditional
+[CHANGELOG.md](CHANGELOG.md) with its Traditional Chinese copy
+[CHANGELOG.zh-Hant.md](CHANGELOG.zh-Hant.md) (the app shows it as the release notes of
+a Chinese interface, and a test checks that both list the same entries), then update
+the README and the English and Traditional
 Chinese website and user guides (`apps/web/src/i18n.ts`, `i18n-docs.ts`). Document
 the actual entry points, shortcuts, settings, limits, permissions, persistence and
 platform differences. Refresh screenshots and SEO metadata when they are affected.

@@ -16,6 +16,7 @@ export function FileContextMenu(props: {
   onCopyItem: () => void;
   onPasteItem: () => void;
   onOpenTerminal: () => void;
+  onOpenSystemTerminal: () => void;
   onReveal: () => void;
   workspace: string;
   repositoryRoot: string;
@@ -125,6 +126,9 @@ export function FileContextMenu(props: {
       </button>
       <button type="button" onClick={props.onOpenTerminal}>
         <Icon name="terminal" size={13} /> {t("Open in Integrated Terminal")}
+      </button>
+      <button type="button" onClick={props.onOpenSystemTerminal}>
+        <Icon name="terminal" size={13} /> {t("Open in System Terminal")}
       </button>
       <button type="button" onClick={props.onReveal}>
         <Icon name="external" size={13} /> {props.revealLabel}

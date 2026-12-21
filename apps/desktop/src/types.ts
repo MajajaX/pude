@@ -306,6 +306,7 @@ export type AppSettings = {
   sidebarWidth: number;
   terminalHeight: number;
   terminalFontSize: number;
+  activatePythonEnvironments: boolean;
   hideDotFiles: boolean;
   groupGitIgnoredFiles: boolean;
   checkForUpdates: boolean;

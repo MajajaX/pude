@@ -58,7 +58,8 @@ permission).
 
 - **Project tabs** — open several folders in one window. Each project keeps its own
   files, unsaved edits, undo history, Git view and terminals.
-  Use the mouse wheel over either the project or file tab bar to scroll sideways.
+  Use the mouse wheel over either the project or file tab bar to scroll sideways, and
+  drag a project tab down out of the row to move it to its own window.
 - **Workspaces** — show several folders in one project tab with **File > Add folder
   to workspace…**, and save them as a `.pdw` workspace file to reopen later. A new tab
   lists recent folders and recent workspaces separately; right-click pude in the
@@ -98,16 +99,16 @@ permission).
 - **Terminals** — multiple on-demand terminal sessions per project that keep running
   while you switch projects. Right-click a file or folder in Explorer and choose
   **Open in Integrated Terminal** to start a new tab in that folder or the file's
-  parent directory. Tabs show their shell and starting directory and can be renamed by double-clicking.
+  parent directory, or **Open in System Terminal** to open it in Terminal on macOS or
+  the default terminal app on Windows. Tabs show their shell and starting directory and can be renamed by double-clicking.
   Search terminal output, or use the context menu to copy, paste, select all and clear.
   Drag the panel's top edge to resize it; the height and terminal font size are remembered.
   Ctrl+C interrupts the running program, such as a dev server, and returns to the
   prompt in the same shell, as in the operating system's own terminal. Windows uses
-  PowerShell 7 when installed, otherwise Windows PowerShell. A project's Python
-  virtual environment (`.venv`, `venv` or `env`) is not activated automatically, since
-  a cloned repository could put its own executables first on `PATH`: the terminal
-  says it found one, and **Terminal: Trust Python Environment** in the command
-  palette activates it for that folder from then on.
+  PowerShell 7 when installed, otherwise Windows PowerShell. A Python virtual
+  environment (`.venv`, `venv` or `env`) in the terminal's folder or a parent folder
+  in the project is activated in both the integrated and the system terminal, unless
+  **Activate Python virtual environments** is off in Settings.
 - **Plugins** — install a plugin from a local folder and review its permissions one by
   one; there is no marketplace yet. See the
   [Plugin API 2 guide](docs/plugin-api-v2.md) and the
@@ -125,12 +126,17 @@ Download the installer for your platform from
 | --- | --- |
 | macOS 14+ (Apple Silicon) | [`pude-macos-arm64.dmg`](https://github.com/MajajaX/pude/releases/latest/download/pude-macos-arm64.dmg) |
 | Windows 11 x64 | [`pude-windows-x64-setup.exe`](https://github.com/MajajaX/pude/releases/latest/download/pude-windows-x64-setup.exe) (unsigned) |
+| Windows 11 x64, portable | [`pude-windows-x64-portable.zip`](https://github.com/MajajaX/pude/releases/latest/download/pude-windows-x64-portable.zip): unzip anywhere and run `pude.exe` |
 
 Each release includes `SHA256SUMS.txt` so you can verify your download. pude never
 installs an update by itself. When an update is available, click **Update [version]**
 beside the branch name at the lower left to download it, then **Restart and update**.
-The About dialog also provides update controls and release notes, or install the
-newer version manually.
+The portable version opens the release page instead, since it cannot replace itself,
+and it has no Explorer **Open with pude** entries. **Help > Release Notes** lists what
+changed in each version, in English or Traditional Chinese to match the interface,
+and it opens by itself the first time pude starts after an update.
+The installers add **Open with pude** for folders and Markdown files: in the Windows
+Explorer context menu, and in Finder's **Open With** menu for `.md` files on macOS.
 Linux builds are planned — until then you can [build from source](#build-from-source).
 
 The [website download section](https://pude.dev/#download) recommends an installer
@@ -178,9 +184,9 @@ scripts/                   Build and release tooling
 ## Privacy and security
 
 Your files stay where they are. Settings, sessions and recovery data are stored
-locally. pude itself only goes online to look for updates: once shortly after startup
-(turn it off in Settings) and when you click **Check for updates** in the About
-dialog. Updates are downloaded from GitHub Releases, verified against a signature, and
+locally. pude itself only goes online to look for updates: shortly after startup and
+then once a day while it stays open (turn both off in Settings), and when you click
+**Check for updates** in the About dialog. Updates are downloaded from GitHub Releases, verified against a signature, and
 installed only after you choose **Restart and update**. Git, terminal commands and
 plugins you grant network access can reach the network on their own.
 

@@ -1,10 +1,18 @@
-import { downloadUpdate, restartToUpdate } from "./bridge";
+import { downloadUpdate, openReleasePage, restartToUpdate } from "./bridge";
 import { errorMessage } from "./core";
 import { setUpdateStatus, updateStatus } from "./app-update";
 
 export async function downloadAvailableUpdate(): Promise<void> {
   const available = updateStatus();
   if (available.phase !== "available") return;
+  if (available.manual) {
+    try {
+      await openReleasePage(available.version ?? "");
+    } catch (error) {
+      setUpdateStatus({ ...available, error: errorMessage(error, "Could not open the release page.") });
+    }
+    return;
+  }
   setUpdateStatus({ ...available, phase: "downloading", error: undefined });
   try {
     await downloadUpdate();

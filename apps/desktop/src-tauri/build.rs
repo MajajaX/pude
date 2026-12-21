@@ -3,7 +3,7 @@ fn main() {
         build_terminal_bootstrap();
     }
     const COMMANDS: &[&str] = &[
-        "startup_folder",
+        "startup_paths",
         "open_folder_dialog",
         "open_file_dialog",
         "save_file_dialog",
@@ -54,9 +54,11 @@ fn main() {
         "terminal_resize",
         "terminal_ack_output",
         "reveal_in_file_manager",
+        "open_in_system_terminal",
         "check_for_update",
         "download_update",
         "restart_to_update",
+        "open_release_page",
         "inspect_plugin_dialog",
         "commit_plugin_install",
         "cancel_plugin_install",
