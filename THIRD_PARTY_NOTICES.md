@@ -91,21 +91,21 @@ The license identifiers below come from the published `Cargo.toml` metadata of t
 
 | Crate | Locked version | License identifier | Upstream source | Used by |
 | --- | ---: | --- | --- | --- |
-| `tauri` | 2.12.6 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri/2.12.6) · [repository](https://github.com/tauri-apps/tauri) | runtime |
+| `tauri` | 2.12.7 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri/2.12.7) · [repository](https://github.com/tauri-apps/tauri) | runtime |
 | `tauri-plugin-single-instance` | 2.5.5 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-plugin-single-instance/2.5.5) · [repository](https://github.com/tauri-apps/plugins-workspace) | runtime (ST-07 single instance) |
 | `tauri-plugin-updater` | 2.14.1 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-plugin-updater/2.14.1) · [repository](https://github.com/tauri-apps/plugins-workspace) | runtime |
 | `tauri-build` | 2.7.6 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/tauri-build/2.7.6) · [repository](https://github.com/tauri-apps/tauri) | build dependency |
 | `cap-std` | 4.0.3 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/cap-std/4.0.3) · [repository](https://github.com/bytecodealliance/cap-std) | runtime |
 | `libc` | 0.2.191 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/libc/0.2.191) · [repository](https://github.com/rust-lang/libc) | runtime |
-| `memchr` | 2.8.3 | Unlicense OR MIT | [crates.io](https://crates.io/crates/memchr/2.8.3) · [repository](https://github.com/BurntSushi/memchr) | runtime |
+| `memchr` | 2.8.4 | Unlicense OR MIT | [crates.io](https://crates.io/crates/memchr/2.8.4) · [repository](https://github.com/BurntSushi/memchr) | runtime |
 | `notify` | 9.0.0 | CC0-1.0 | [crates.io](https://crates.io/crates/notify/9.0.0) · [repository](https://github.com/notify-rs/notify) | runtime |
 | `portable-pty` | 0.9.0 | MIT | [crates.io](https://crates.io/crates/portable-pty/0.9.0) · [repository](https://github.com/wezterm/wezterm) | runtime |
 | `reqwest` | 0.13.5 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/reqwest/0.13.5) · [repository](https://github.com/seanmonstar/reqwest) | runtime |
 | `rfd` | 0.18.0 | MIT | [crates.io](https://crates.io/crates/rfd/0.18.0) · [repository](https://github.com/PolyMeilex/rfd) | runtime |
-| `rustls` | 0.23.46 | Apache-2.0 OR ISC OR MIT | [crates.io](https://crates.io/crates/rustls/0.23.46) · [repository](https://github.com/rustls/rustls) | runtime |
+| `rustls` | 0.23.49 | Apache-2.0 OR ISC OR MIT | [crates.io](https://crates.io/crates/rustls/0.23.49) · [repository](https://github.com/rustls/rustls) | runtime |
 | `serde` | 1.0.230 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde/1.0.230) · [repository](https://github.com/serde-rs/serde) | runtime |
 | `serde_json` | 1.0.157 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/serde_json/1.0.157) · [repository](https://github.com/serde-rs/json) | runtime |
-| `tokio` | 1.54.1 | MIT | [crates.io](https://crates.io/crates/tokio/1.54.1) · [repository](https://github.com/tokio-rs/tokio) | runtime |
+| `tokio` | 1.54.2 | MIT | [crates.io](https://crates.io/crates/tokio/1.54.2) · [repository](https://github.com/tokio-rs/tokio) | runtime |
 | `uuid` | 1.29.3 | Apache-2.0 OR MIT | [crates.io](https://crates.io/crates/uuid/1.29.3) · [repository](https://github.com/uuid-rs/uuid) | runtime |
 | `windows` | 0.62.2 | MIT OR Apache-2.0 | [crates.io](https://crates.io/crates/windows/0.62.2) · [repository](https://github.com/microsoft/windows-rs) | Windows runtime (taskbar Jump List) |
 
